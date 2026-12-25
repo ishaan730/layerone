@@ -11,6 +11,7 @@ Every site shown is a concept. `kind` decides the label, and the label is always
   "concept"  a real company, designed on our own initiative; it is not a client
 Images for the smaller concepts: assets/web-design/<slug>/{1,2,3}.webp (1800 x 1125).
 """
+import re
 from common import *
 from optimize import crumbs, ld, ORG_ID
 from web_cases import CASES, CASE, WHEEL, FEATURED, INDUSTRIES
@@ -117,12 +118,29 @@ STEPS = [("Talk", "A 30-minute call about what you sell, who buys it and what yo
          ("First screen", "We design the opening screen first. If the idea is right there, the rest of the site follows from it."),
          ("Full site", "Every page, written, designed and built, for you to click through and comment on."),
          ("Launch", "We put it live on your domain, move your old links across and show you how to update it.")]
-FAQS = [("Are these companies your clients?", "No. Every site here is a concept we designed and built on our own initiative. The fifteen case studies are for real companies that haven't commissioned us, and some of the smaller concepts are for brands we invented. They show how we'd approach a business like yours, so there are no traffic or sales results to quote."),
-        ("How much does a website cost?", "It depends on the number of pages and whether you need something custom, such as a product configurator or 3D. After a short call we send one fixed price in writing, with what's included and a launch date."),
-        ("Do you build the site or only design it?", "Both. Every case study includes the working site, so you can use it yourself."),
-        ("Can you work with a business that isn't a startup?", "Yes. Manufacturers, exporters and shops often gain the most, because buyers judge a supplier by its website before they ask for a sample."),
-        ("Can we update the site ourselves?", "Yes. On the first call, tell us who will look after it. We choose the setup to suit them and show them how it works."),
-        ("Is this the same Layer One that builds design systems?", "Yes. It's the same studio, with two separate services. Design systems are for product teams with software to scale. Web design is for companies that need a website.")]
+FAQ_GROUPS = [
+    ("Choosing us", [
+        ("These are concepts. Why should we trust you with a real site?", 'Because you can use them. The companies didn\'t commission us, so we have no sales results to quote. But each case study includes the working site, the problem we saw and the options we turned down. Open <a href="web-design/capquest.html#try">CapQuest</a> and move the sliders, then decide whether you\'d want that thinking on your own site.'),
+        ("Why not use a template or an AI website builder?", "If you need a tidy page with your address and services, use one. It'll be cheaper. We're worth paying when your product is hard to explain, when buyers compare you with similar companies, or when your current site makes you look smaller than you are."),
+        ("We're a manufacturer, not a startup. Is this for us?", 'Yes. Buyers often judge a supplier by its website before they ask for a sample. <a href="web-design/nichem.html">Nichem</a> shows how we\'d do it for a dye maker: the range on real-looking cloth, and a sample request that fills in as you browse.'),
+        ("Is this the same Layer One that builds design systems?", "Yes. It's one studio with two separate services. Design systems are for product teams with software to scale. Web design is for companies that need a website."),
+    ]),
+    ("Price and scope", [
+        ("How much does a website cost?", "It depends on three things: how many pages you need, whether we write the words, and whether it includes something custom such as a calculator or 3D model. After a 30-minute call we send one fixed price in writing, with what's included. There's no hourly billing."),
+        ("Can we start with one page?", "Yes, and it's often the right start. Eleven of our fifteen case studies are a single page. If one page makes your case, you can add more when you have a reason to."),
+        ("How long does it take?", "The proposal gives you a launch date. Two things move it most: how much we build specially for you, and how quickly your side can check facts and give feedback. If you have a fixed date, such as a trade fair or a funding announcement, tell us on the first call."),
+    ]),
+    ("Working together", [
+        ("What do you need from us to begin?", "Your current site if you have one, whatever you send customers now, such as a brochure or a sales deck, and one person who can make decisions. The most useful thing is the list of questions buyers ask you again and again."),
+        ("We don't have good copy or photos. Is that a problem?", 'No. We write the pages and you check the facts. When photos are missing we can draw the product or build it in code, as we did with the circuit boards for <a href="web-design/metari.html">Metari</a>. If real photos would do the job better, we\'ll say so.'),
+        ("What if we don't like the design?", "You'll know early. We design the first screen before anything else, so you react to one idea, not a finished site. If it's wrong, we change direction there, before the other pages exist."),
+    ]),
+    ("Launch and after", [
+        ("Will a new site hurt our Google rankings?", "Moving a site always carries some risk, and most of it comes from broken links. We list your existing pages, point each old address to its new one, and carry over the titles and content that already bring people in. Nobody can honestly promise you a ranking."),
+        ("Will all this motion make the site slow?", "It shouldn't. The code for the first page of each case study site is between 8 and 20 KB compressed, less than a single photo. Images and video are extra, so we compress them and load them only when they're needed. Motion switches off for people who ask their device for less."),
+        ("Can we update it ourselves?", "Yes. Tell us on the first call who'll look after it. We choose the setup to suit that person, and show them how it works before we hand over."),
+    ]),
+]
 
 
 def badge(p):
@@ -181,7 +199,8 @@ chips = f'<button type="button" data-filter="all" aria-pressed="true">All</butto
 small = "".join(f'<section aria-labelledby="{g["id"]}-t"><header><h3 id="{g["id"]}-t">{g["name"]}</h3><p>{g["line"]}</p></header><ul class="wd-minis">{"".join(tile(p) for p in g["items"])}</ul></section>' for g in GROUPS)
 gets = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in GETS)
 steps = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in STEPS)
-faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQS)
+faqs = "".join(f'<section><h3>{g}</h3><div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in qs) + "</div></section>" for g, qs in FAQ_GROUPS)
+FAQS = [(q, curly(re.sub("<[^>]+>", "", a))) for _, qs in FAQ_GROUPS for q, a in qs]
 
 body = f'''<main id="main">
 <section class="wd-hero" data-wheel style="--f:{first["f"]};--ft:{first["ft"]}">
@@ -237,9 +256,10 @@ body = f'''<main id="main">
   </div>
 </section>
 
-<section class="wd-sec wd-two" id="questions" aria-labelledby="faq-t">
-  <h2 id="faq-t">Questions</h2>
-  <div class="faq">{faqs}</div>
+<section class="wd-sec wd-faq" id="questions" aria-labelledby="faq-t">
+  <header><h2 id="faq-t">Questions worth asking first</h2>
+    <p>Something else on your mind? <a href="contact.html">Ask us</a>. Aniket replies within one working day.</p></header>
+  <div>{faqs}</div>
 </section>
 
 <section class="wd-end" aria-labelledby="end-t">
