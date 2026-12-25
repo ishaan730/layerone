@@ -247,15 +247,6 @@ body = f'''<main id="main">
   <ol class="wd-steps">{steps}</ol>
 </section>
 
-<section class="wd-sec wd-two" aria-labelledby="who-t">
-  <h2 id="who-t">One studio, two services</h2>
-  <div>
-    <p>Layer One is led by Aniket Pandey, whose design systems work, as an employee, includes CARS24, IBM and JPMorgan Chase. The same care over type, spacing and components goes into every website.</p>
-    <p>If you have a software product and a team that needs shared foundations, that's our other service.</p>
-    <a class="pill wd-ghost" href="index.html">Layer One design systems {ARROW}</a>
-  </div>
-</section>
-
 <section class="wd-sec wd-faq" id="questions" aria-labelledby="faq-t">
   <header><h2 id="faq-t">Questions worth asking first</h2>
     <p>Something else on your mind? <a href="contact.html">Ask us</a>. Aniket replies within one working day.</p></header>
