@@ -219,8 +219,8 @@ body = f'''<main id="main">
 <section class="wd-hero" data-shelf aria-label="Layer One web design">
   <div class="wd-hero-top">
     <h1>Websites that show what you make</h1>
-    <div><p>Layer One is a web design agency for startups and established businesses. We find the one thing your visitors need to understand, then build a site where they can see it for themselves.</p>
-    <div class="btn-row"><a class="pill pill--lg wd-solid" href="{CAL}" target="_blank" rel="noopener">Book a call {ARROW}</a><a class="pill pill--lg wd-ghost" href="#work">See the work</a>{STOP}</div></div>
+    <p>Layer One is a web design agency for startups and established businesses. We find the one thing your visitors need to understand, then build a site where they can see it for themselves.</p>
+    <div class="btn-row"><a class="pill pill--lg wd-solid" href="{CAL}" target="_blank" rel="noopener">Book a call {ARROW}</a><a class="pill pill--lg wd-ghost" href="#work">See the work</a>{STOP}</div>
   </div>
   <ul class="wd-shelf" style="--n:{len(SHELF)}" aria-label="Case studies">{shelf}</ul>
 </section>
