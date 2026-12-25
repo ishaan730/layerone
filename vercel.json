@@ -41,6 +41,11 @@
       "source": "/services.html",
       "destination": "/services",
       "permanent": true
+    },
+    {
+      "source": "/webdesign",
+      "destination": "/web-design",
+      "permanent": true
     }
   ],
   "headers": [
@@ -86,6 +91,33 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/web-design.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/web-design.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/web-design/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
         }
       ]
     },

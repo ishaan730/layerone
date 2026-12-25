@@ -17,6 +17,7 @@ Direction for every page lives in `.claude/skills/layer-one-site/SKILL.md` (Hex 
 | `pricing.html` | Pricing (`services.html` redirects here) |
 | `lab.html` | Free tools: palette, contrast, type scale, spacing, token name linter, request backlog, export kit |
 | `writing.html` (`/writing`), `writing/*.html`, `writing/topics/*.html` | Writing library: hub (series, topics, archive), 71 articles and 7 topic pages (including the AI-ready design systems course at `/writing/topics/ai-ready-design-systems`), built by `tools/build/writing.py`; article bodies in `tools/build/content/writing/`, covers by `tools/covers/writing_art.py` |
+| `web-design.html` (`/web-design`) | Landing page for the separate web design service, built by `tools/build/web_design.py` with its own `assets/web-design.css` and `assets/web-design.js`. Not linked from the main navigation |
 | `404.html`, `sitemap.xml`, `robots.txt` | Not-found page with the best work, sitemap, robots (built by `extras.py`) |
 | `contact.html` | Project enquiry (validated form that opens an email draft) |
 
