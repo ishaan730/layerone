@@ -80,7 +80,67 @@
   "date": "2026-11-17"
  },
  "web-design.html": {
-  "hash": "8fbd20120d30536f83efd374adc9abe472051849",
+  "hash": "231fdca57e969dd4c7c32e018e5dc42d292a28c0",
+  "date": "2026-12-25"
+ },
+ "web-design/capquest.html": {
+  "hash": "4f82a408884d73835d3b12feea3b027c93a55745",
+  "date": "2026-12-25"
+ },
+ "web-design/case45.html": {
+  "hash": "61c7a6b95f408c2717d9d7151ce8aea02c32d542",
+  "date": "2026-12-25"
+ },
+ "web-design/chargze.html": {
+  "hash": "7247c5f8a8d37b4a74b4a0feced06a4462da083f",
+  "date": "2026-12-25"
+ },
+ "web-design/collamo.html": {
+  "hash": "58c552b9dc4281a09323023d68635058cd7fb193",
+  "date": "2026-12-25"
+ },
+ "web-design/earthen.html": {
+  "hash": "de9838b4a6ae4da85133cb8c44944acab8d186eb",
+  "date": "2026-12-25"
+ },
+ "web-design/indices.html": {
+  "hash": "f59c3ef5bfe3f47a587a3833018fe058257c853d",
+  "date": "2026-12-25"
+ },
+ "web-design/laronix.html": {
+  "hash": "ca108d12e9639d8d69181c749c0c723241336c6b",
+  "date": "2026-12-25"
+ },
+ "web-design/lorikeet.html": {
+  "hash": "6d263a21b69da10631d2293f582a2b577e08bc5c",
+  "date": "2026-12-25"
+ },
+ "web-design/mainrose.html": {
+  "hash": "27ce4b5271ae51c1fe4410e400b1e9705b884ae2",
+  "date": "2026-12-25"
+ },
+ "web-design/measurem.html": {
+  "hash": "a24fdb624ae5f30566c402bd7c954a78eef76e9d",
+  "date": "2026-12-25"
+ },
+ "web-design/metari.html": {
+  "hash": "60ff1422147632fc7cae8a3754102fd73753185a",
+  "date": "2026-12-25"
+ },
+ "web-design/nichem.html": {
+  "hash": "8023afde916357b1ed3d4039cc5b8e66c7094670",
+  "date": "2026-12-25"
+ },
+ "web-design/orbitaid.html": {
+  "hash": "3b928c1e7d6194f2b3e59212d5e7a25947fbb158",
+  "date": "2026-12-25"
+ },
+ "web-design/plutas.html": {
+  "hash": "2f11dac274f4086e6ebf6fdd0f6faedc10b2911d",
+  "date": "2026-12-25"
+ },
+ "web-design/thermai.html": {
+  "hash": "c6511d1c462d2e388c9fe5e35843d2b72c14e9ff",
   "date": "2026-12-25"
  },
  "work.html": {

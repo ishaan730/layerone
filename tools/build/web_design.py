@@ -3,13 +3,18 @@
 Kept apart from the design systems site on purpose: its own top bar, its own styles (assets/web-design.css) and
 script (assets/web-design.js), and no entry in the main navigation. Direction: .claude/skills/layer-one-site/SKILL.md.
 
+The page is a way into the fifteen case studies (web_cases.py, web_case_pages.py): a wheel of their screens, six stacked
+chapters, then all fifteen by industry. Fifteen smaller concepts follow, in GROUPS below.
+
 Every site shown is a concept. `kind` decides the label, and the label is always visible:
   "sample"   the company is invented
   "concept"  a real company, designed on our own initiative; it is not a client
-Images: assets/web-design/<slug>/{1,2,3}.webp (1800 x 1125). Clips: assets/web-design/video/<slug>.mp4.
+Images for the smaller concepts: assets/web-design/<slug>/{1,2,3}.webp (1800 x 1125).
 """
 from common import *
 from optimize import crumbs, ld, ORG_ID
+from web_cases import CASES, CASE, WHEEL, FEATURED, INDUSTRIES
+from web_case_pages import bar, foot, files, faces, film, media, theme, STOP, curly
 
 BASE = "assets/web-design"
 LABEL = {"sample": "Sample brand", "concept": "Concept"}
@@ -27,18 +32,6 @@ GROUPS = [
     dict(id="startups", name="Startups and deep tech",
          line="An investor or a first customer gives you one screen. We use it to show the technology working.",
          items=[
-             P("metari", "Metari", "concept", "Circuit board recycling", "A conveyor belt that prices every board",
-               "Recyclers often sell circuit boards without knowing what each one is worth.",
-               "Boards roll past a scanner on the first screen, and each part is tagged to resell or to recover. Further down, you can pick a part and see where it should go.",
-               "#0b4a33", True, ("Metari home page: circuit boards passing a scanner on a conveyor belt", "An interactive circuit board with one part highlighted", "A chart of how much electronic waste is recycled")),
-             P("case45", "Case45", "concept", "Cancer AI", "The tissue slide is the first screen",
-               "Cancer specialists want evidence before they want a product tour.",
-               "The page opens on a stained tissue sample, with the model's reading of it under a lens. The trial results come next, each with the journal it was published in.",
-               "#2c1147", True, ("Case45 home page: a stained tissue slide under a lens", "A dark section quoting the earliest record of cancer", "A section explaining that the engine works from an existing sample")),
-             P("indices", "Indices", "concept", "AI web agent", "A race you can replay",
-               "Developers don't believe speed claims until they see one run.",
-               "One published benchmark task replays against the clock, with the time and cost of each agent beside it. Setup is one line you can copy.",
-               "#ff9478", False, ("Indices home page: a timed race between web agents", "A real prompt with the agent's answer in a table", "A one-line setup command with a copy button")),
              P("kestwick", "Kestwick Robotics", "sample", "Robotics", "Move your pointer and the arm follows",
                "Factory managers want to know if the arm can reach the part.",
                "A working robot arm fills the first screen and follows your pointer, with its joint angles reading out below. A calculator then shows how many parts one cell makes in a week.",
@@ -114,9 +107,6 @@ GROUPS = [
          ]),
 ]
 ALL = {p["slug"]: p for g in GROUPS for p in g["items"]}
-STAGE = [("kubo", "Turn a molecule"), ("oddpea", "Change the flavour"), ("nagesh-knit", "Colour the order"),
-         ("kestwick", "Move the arm"), ("perihel", "Raise the orbit")]
-
 GETS = [("Structure and copy", "We work out who's visiting and what they need to see first, then write the pages. You check the facts."),
         ("A design of your own", "Type, colour and artwork drawn from your product. No theme, and no page that would suit your competitor."),
         ("Something to use", "A configurator, a calculator, a 3D model or a playable demo, when it explains the product faster than text."),
@@ -127,9 +117,9 @@ STEPS = [("Talk", "A 30-minute call about what you sell, who buys it and what yo
          ("First screen", "We design the opening screen first. If the idea is right there, the rest of the site follows from it."),
          ("Full site", "Every page, written, designed and built, for you to click through and comment on."),
          ("Launch", "We put it live on your domain, move your old links across and show you how to update it.")]
-FAQS = [("Are these companies your clients?", "No. Every site on this page is a concept we designed and built ourselves. Some are for brands we invented. Others are for real companies we wanted to design for; they haven't commissioned the work, and each one is labelled. They show how we'd approach a business like yours."),
+FAQS = [("Are these companies your clients?", "No. Every site here is a concept we designed and built on our own initiative. The fifteen case studies are for real companies that haven't commissioned us, and some of the smaller concepts are for brands we invented. They show how we'd approach a business like yours, so there are no traffic or sales results to quote."),
         ("How much does a website cost?", "It depends on the number of pages and whether you need something custom, such as a product configurator or 3D. After a short call we send one fixed price in writing, with what's included and a launch date."),
-        ("Do you build the site or only design it?", "Both. Everything on this page was built as a working website, not drawn as a picture."),
+        ("Do you build the site or only design it?", "Both. Every case study includes the working site, so you can use it yourself."),
         ("Can you work with a business that isn't a startup?", "Yes. Manufacturers, exporters and shops often gain the most, because buyers judge a supplier by its website before they ask for a sample."),
         ("Can we update the site ourselves?", "Yes. On the first call, tell us who will look after it. We choose the setup to suit them and show them how it works."),
         ("Is this the same Layer One that builds design systems?", "Yes. It's the same studio, with two separate services. Design systems are for product teams with software to scale. Web design is for companies that need a website.")]
@@ -144,25 +134,12 @@ def img(p, n, sizes, lazy=True):
             + (' loading="lazy">' if lazy else '>'))
 
 
-def tile(p, span, lead=False):
-    sizes = "(max-width: 760px) 92vw, " + ("(max-width: 1360px) 60vw, 800px" if lead else "46vw" if span == 6 else "30vw")
-    text = f'<h4>{p["name"]}</h4><p class="wd-idea">{p["idea"]}</p>'
-    if lead:
-        text += f'<dl><dt>What the buyer needs</dt><dd>{p["need"]}</dd><dt>What we designed</dt><dd>{p["did"]}</dd></dl>'
-    return f'''<article class="wd-tile wd-s{span}{" wd-lead" if lead else ""}" id="{p["slug"]}" style="--f:{p["f"]};--ft:{p["ft"]}">
-      <div class="wd-shot">{img(p, 1, sizes)}</div>
-      <div class="wd-cap">{text}<p class="wd-meta"><span>{p["field"]}</span>{badge(p)}</p>
-      <a class="wd-open" href="{BASE}/{p["slug"]}/1.webp" data-open="{p["slug"]}" aria-label="Look inside {p["name"]}">Look inside {ARROW}</a></div>
-    </article>'''
-
-
-def group(g):
-    lead, rest = g["items"][0], g["items"][1:]
-    span = 4 if len(rest) == 3 else 6
-    return f'''<section class="wd-group" id="{g["id"]}" aria-labelledby="{g["id"]}-t">
-    <header><h3 id="{g["id"]}-t">{g["name"]}</h3><p>{g["line"]}</p></header>
-    <div class="wd-grid">{tile(lead, 12, True)}{"".join(tile(p, span) for p in rest)}</div>
-  </section>'''
+def tile(p):
+    return f'''<li class="wd-mini" id="{p["slug"]}" style="--f:{p["f"]};--ft:{p["ft"]}" data-in>
+      {img(p, 1, "(max-width: 760px) 46vw, 24vw")}
+      <h4>{p["name"]}</h4><p>{p["idea"]}</p><p class="wd-meta"><span>{p["field"]}</span>{badge(p)}</p>
+      <a class="wd-open" href="{BASE}/{p["slug"]}/1.webp" data-open="{p["slug"]}" aria-label="Look inside {p["name"]}">Look inside</a>
+    </li>'''
 
 
 def sheet(p):
@@ -177,44 +154,68 @@ def sheet(p):
   </div></template>'''
 
 
-stage_slides = "".join(
-    f'''<div class="wd-slide{" is-on" if i == 0 else ""}" data-slide="{s}"><video muted playsinline preload="{"metadata" if i == 0 else "none"}" width="1280" height="800" poster="{BASE}/{s}/{3 if s == "nagesh-knit" else 1}.w1200.webp" aria-label="{ALL[s]["name"]}: {ALL[s]["idea"]}"><source src="{BASE}/video/{s}.mp4?v={ver(f"{BASE}/video/{s}.mp4")}" type="video/mp4"></video></div>'''
-    for i, (s, _) in enumerate(STAGE))
-stage_tabs = "".join(
-    f'<li><button type="button" data-go="{s}" data-f="{ALL[s]["f"]}" aria-pressed="{"true" if i == 0 else "false"}"><b>{t}</b><span>{ALL[s]["name"]}, {ALL[s]["field"].lower()}</span><i aria-hidden="true"></i></button></li>'
-    for i, (s, t) in enumerate(STAGE))
-count = sum(len(g["items"]) for g in GROUPS)
-jumps = "".join(f'<a href="#{g["id"]}">{g["name"]} <span>{len(g["items"])}</span></a>' for g in GROUPS)
+count = len(CASES)
+low = lambda t: t if t[:2].isupper() else t[0].lower() + t[1:]
+names = "".join(
+    f'''<li><a href="web-design/{c["slug"]}.html" data-w="{c["slug"]}" data-name="{c["name"]}" data-f="{c["f"]}" data-ft="{c["ft"]}" data-field="{c["field"]}" data-idea="{c["idea"]}" data-line="{c["line"]}" data-font="'L1 {c["font"][0]}', sans-serif" data-weight="{c["font"][2]}" data-stretch="{c.get("stretch", 100)}%" data-src="{media(c["slug"], "film-s.mp4")}" data-img="{media(c["slug"], "film-s.webp")}">{c["name"].replace(" Therapeutics", "").replace(" Industries", "")}</a></li>'''
+    for c in (CASE[s] for s in WHEEL))
+first = CASE[WHEEL[0]]
+
+
+def chapter(c):
+    return f'''<li class="wd-slot"><article class="wd-chapter" data-chapter data-morph-box style="{theme(c)}">
+      <div class="wd-ch-text"><p class="wd-ch-who">{c["name"]}<span>{c["field"]}</span></p><h3>{c["idea"]}</h3>
+        <dl><dt>The problem</dt><dd>{c["prob"]}</dd><dt>Our approach</dt><dd>{c["appr"]}</dd></dl>
+        <a class="pill pill--lg wd-ch-go" href="web-design/{c["slug"]}.html" data-morph aria-label="Read the {c["name"]} case study">Read the case study {ARROW}</a></div>
+      <div class="wd-ch-shot" data-from>{film(c, "film", c["name"] + " site in use: " + low(c["filmt"]))}</div>
+    </article></li>'''
+
+
+def card(c):
+    return f'''<li class="wd-card" id="c-{c["slug"]}" data-ind="{c["ind"]}" style="{theme(c)}" data-in><a href="web-design/{c["slug"]}.html" data-morph data-morph-box>
+      <div class="wd-card-shot" data-from><img src="{media(c["slug"], "1.webp")}" alt="{c["name"]} site, opening screen" width="1800" height="1125" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 31vw" loading="lazy"><video muted loop playsinline preload="none" data-hover="{media(c["slug"], "film-s.mp4")}" aria-hidden="true"></video></div>
+      <h3>{c["name"]}</h3><p>{c["line"]}</p><span class="wd-card-f">{c["field"]}</span></a></li>'''
+
+
+chips = f'<button type="button" data-filter="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" data-filter="{k}" aria-pressed="false">{t}</button>' for k, t in INDUSTRIES)
+small = "".join(f'<section aria-labelledby="{g["id"]}-t"><header><h3 id="{g["id"]}-t">{g["name"]}</h3><p>{g["line"]}</p></header><ul class="wd-minis">{"".join(tile(p) for p in g["items"])}</ul></section>' for g in GROUPS)
 gets = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in GETS)
 steps = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in STEPS)
 faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQS)
 
-bar = f'''<header class="topbar wd-bar"><div class="topbar-in">
-  <div class="wd-brand"><a class="logo" href="index.html" aria-label="Layer One, home">{LOGO}<span>LAYER ONE</span></a><a class="wd-svc" href="#main">Web design</a></div>
-  <nav class="topnav" aria-label="Web design"><a href="#work">Work</a><a href="#included">What you get</a><a href="#process">Process</a><a href="#questions">Questions</a></nav>
-  <button class="pill menu-btn" type="button" aria-expanded="false">Menu</button>
-  <a class="pill book" href="{CAL}" target="_blank" rel="noopener">Book a call</a>
-</div></header>
-'''
-
-body = f'''<main id="main" class="wd">
-<section class="wd-hero">
-  <h1>Websites that show what you make</h1>
-  <div class="wd-intro">
-    <p>Layer One is a web design agency for startups and established businesses. We design and build sites where the first screen does something: it turns, measures, plays or takes the order.</p>
-    <div class="btn-row"><a class="pill pill--accent pill--lg" href="{CAL}" target="_blank" rel="noopener">Book a call {ARROW}</a><a class="pill pill--lg wd-ghost" href="#work">See the work</a></div>
+body = f'''<main id="main">
+<section class="wd-hero" data-wheel style="--f:{first["f"]};--ft:{first["ft"]}">
+  <div class="wd-hero-top">
+    <h1>Websites that show what you make</h1>
+    <div><p>Layer One is a web design agency for startups and established businesses. We find the one thing your visitors need to understand, then build a site where they can see it for themselves.</p>
+    <div class="btn-row"><a class="pill pill--lg wd-solid" href="{CAL}" target="_blank" rel="noopener">Book a call {ARROW}</a><a class="pill pill--lg wd-ghost" href="#work">See the work</a></div></div>
   </div>
-  <div class="wd-stage" data-wd-stage style="--f:{ALL[STAGE[0][0]]["f"]}">
-    <div class="wd-screen">{stage_slides}</div>
-    <div class="wd-ctl"><ul class="wd-tabs">{stage_tabs}</ul><button class="wd-toggle" type="button" data-wd-toggle aria-label="Pause the recordings"><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/><path class="i-play" d="M4.5 2.8v10.4L13 8z"/></svg></button></div>
+  <div class="wd-ring"><canvas aria-hidden="true"></canvas><img data-flat src="{media(first["slug"], "film-s.webp")}" alt="{first["name"]} home page" width="800" height="500"><div class="wd-ghosted" data-from hidden></div></div>
+  <div class="wd-now">
+    <button class="wd-arrow" type="button" data-prev aria-label="Previous project">{ARROW}</button>
+    <div data-cap data-morph-box><p data-name>{first["name"]}, {low(first["field"])}</p><p class="wd-now-idea" data-idea style="font-family:'L1 {first["font"][0]}', sans-serif;font-weight:{first["font"][2]}">{first["idea"]}</p><p data-line>{first["line"]}</p>
+      <a class="pill pill--lg wd-solid" data-open-case href="web-design/{first["slug"]}.html">Open the case study {ARROW}</a></div>
+    <button class="wd-arrow" type="button" data-next aria-label="Next project">{ARROW}</button>
   </div>
+  <nav class="wd-names" aria-label="Case studies"><ul>{names}</ul>{STOP}</nav>
 </section>
 
-<section class="wd-work" id="work" aria-labelledby="work-t">
-  <div class="wd-head"><h2 id="work-t">{count} sites, by industry</h2>
-  <p>Every site here is a concept we designed and built ourselves, not client work. Some brands are invented. The others are real companies that haven't commissioned us, and each is labelled.</p></div>
-  <nav class="wd-jump" aria-label="Industries">{jumps}</nav>
-  {"".join(group(g) for g in GROUPS)}
+<section class="wd-six" id="work" aria-labelledby="six-t">
+  <header class="wd wd-head"><h2 id="six-t">Six problems, and what we built</h2>
+  <p>These are concepts for real companies. We chose them, researched them and built working sites on our own initiative. They aren't clients, and we say so on every one.</p></header>
+  <ol class="wd-stack">{"".join(chapter(CASE[s]) for s in FEATURED)}</ol>
+</section>
+
+<div class="wd">
+<section class="wd-sec" id="all" aria-labelledby="all-t">
+  <div class="wd-head"><h2 id="all-t">Find one like yours</h2><p>Each case study covers the problem, the decisions we made, the working site and what we'd test next.</p></div>
+  <div class="wd-filter" role="group" aria-label="Filter by industry">{chips}<span data-count role="status">{count} projects</span></div>
+  <ul class="wd-cards">{"".join(card(c) for c in CASES)}</ul>
+</section>
+
+<section class="wd-sec wd-more" id="more" aria-labelledby="more-t">
+  <div class="wd-head"><h2 id="more-t">More concepts, briefly</h2><p>Fifteen smaller studies for deep tech, chemicals, clothing and consumer brands. Some of these brands are invented, and each is labelled.</p></div>
+  {small}
 </section>
 
 <section class="wd-sec" id="included" aria-labelledby="inc-t">
@@ -246,24 +247,23 @@ body = f'''<main id="main" class="wd">
   <div><p>Send us your current website and one line about what you sell. We'll reply with our first thoughts.</p>
   <div class="btn-row"><a class="pill pill--lg" href="{CAL}" target="_blank" rel="noopener">Book a call {ARROW}</a><a class="pill pill--lg wd-ghost" href="{MAIL}">{EMAIL}</a></div></div>
 </section>
-<footer class="wd-foot"><p>Layer One, Bangalore, India. Working with companies worldwide.</p>
-  <ul><li><a href="index.html">Design systems</a></li><li><a href="studio.html">Studio</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="{X}" target="_blank" rel="noopener">X</a></li></ul></footer>
+{foot()}
+</div>
 </main>
-<dialog class="wd-dialog" aria-labelledby="wd-dt"><div class="wd-dbar"><button class="pill" type="button" data-prev>Previous</button><button class="pill" type="button" data-next>Next</button><button class="pill" type="button" data-close>Close</button></div><div data-body></div></dialog>
+<dialog class="wd-dialog" aria-labelledby="wd-dt"><div class="wd-dbar"><button class="pill" type="button" data-dprev>Previous</button><button class="pill" type="button" data-dnext>Next</button><button class="pill" type="button" data-close>Close</button></div><div data-body></div></dialog>
 {"".join(sheet(p) for p in ALL.values())}
 '''
 
 title = "Web Design Agency for Startups and Manufacturers | Layer One"
-desc = "Layer One designs and builds websites for startups and established businesses. See 18 working concepts for deep tech, chemicals, clothing and consumer brands."
+desc = "Layer One designs and builds websites for startups and established businesses. Fifteen case studies in biotech, climate, software, industry and consumer brands, each with a working site you can use."
 data = ld({"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/web-design#service", "name": "Web design",
            "serviceType": "Web design and development", "url": SITE + "/web-design", "description": desc,
            "provider": {"@id": ORG_ID}, "areaServed": "Worldwide"})
 data += ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]})
 data += ld(crumbs(("Layer One", "/"), ("Web design", "/web-design")))
-css = f'<link rel="stylesheet" href="assets/web-design.css?v={ver("assets/web-design.css")}">'
-js = f'<script src="assets/web-design.js?v={ver("assets/web-design.js")}" defer></script>\n</body>'
+css, js = files()
 
 if __name__ == "__main__":
-    html = head(title, desc, og="assets/og/web-design.jpg").replace("</head>", css + data + "\n</head>", 1)
-    write("web-design.html", html + bar + body + close().replace("</body>", js, 1))
+    html = head(title, desc, og="assets/og/web-design.jpg").replace("</head>", css + faces(CASES) + data + "\n</head>", 1)
+    write("web-design.html", html + bar() + curly(body) + close().replace("</body>", js, 1))

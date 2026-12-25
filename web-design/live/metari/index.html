@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- name: Metari -->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Metari, a concept by Layer One</title>
+<link rel="preload" href="/assets/web-design/live/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web-design/live/metari/site.css"><script>(function(){function off(e,h){if(!/^(mailto:|tel:|https:\/\/wa\.me)/.test(h||""))return;e.preventDefault();e.stopImmediatePropagation();var t=document.getElementById("l1off")||document.body.appendChild(Object.assign(document.createElement("p"),{id:"l1off"}));t.setAttribute("role","status");t.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;margin:0;padding:10px 16px;border-radius:8px;background:#0b0d12;color:#fff;font:15px/1.4 system-ui,sans-serif;max-width:90vw";t.textContent="This is a concept, so contact links are switched off.";clearTimeout(t._t);t._t=setTimeout(function(){t.remove()},3200)}addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)off(e,a.getAttribute("href"))},true)})();</script></head><body>
+<div class="bar">Concept by Layer One, not the official Metari site</div>
+<section class="hero"><div class="wrap">
+ <header><a class="logo" href="/web-design/live/metari/">Metari</a><nav id="nav" aria-label="Main"><a href="/web-design/live/metari/how-it-works/">How it works</a><a href="/web-design/live/metari/for-recyclers/">For recyclers</a><a href="/web-design/live/metari/#team">Team</a><a class="only-m" href="/web-design/live/metari/#pilot">Join a pilot</a></nav><button class="mb" aria-expanded="false" aria-controls="nav">Menu</button><a class="btn" href="/web-design/live/metari/#pilot">Join a pilot</a></header>
+ <div class="top"><h1>Know what every board is worth.</h1><div><p>Metari scans circuit boards on the belt, values each component, and tells recyclers what to resell and which metals to recover.</p><div class="cta"><a class="btn line" href="#board">Inspect a board</a></div></div></div></div>
+ <div class="belt"><canvas id="belt" role="img" aria-label="Illustration: circuit boards move along a belt. After passing the scan line, each component is outlined and marked to resell or recover."></canvas></div>
+ <div class="read" aria-hidden="true"><div class="wrap"><b id="rn">Reading board</b><div><div><i id="rc">0</i>parts found</div></div><div><div><i id="rr">0</i>to resell</div></div><div class="m"><div><i id="rm">0</i>to recover</div></div><small>Sample boards</small></div></div>
+</section>
+<main>
+<section class="waste"><div class="wrap"><h2>A year of <span class="nw">e-waste</span> holds <span class="nw">$91 billion</span> of metal.</h2>
+ <div class="wgrid"><div id="hundred" role="img" aria-label="100 boards. 22 are filled in, the share of e-waste formally collected and recycled."></div>
+ <div class="side"><p>Only 22 in every 100 are formally collected and recycled. The rest goes uncounted, with its gold, copper and palladium still inside.</p><p>The world threw away 62 million tonnes in 2022. The computing build-out could add another 2.5 million tonnes a year by 2030.</p><p class="src">UN Global E-waste Monitor 2024. The 2030 figure is a Metari estimate.</p></div></div></div></section>
+<section class="insp" id="board"><div class="wrap"><h2>Pick a part. See where it should go.</h2><p class="lede">Two boards that look alike can be worth very different amounts. Metari reads what’s on each one, before it’s sold or shredded.</p>
+ <div class="igrid"><svg id="svg" viewBox="0 0 900 600" role="group" aria-label="Interactive circuit board"></svg><div class="panel" aria-live="polite"><span class="route" id="pr"></span><h3 id="pn"></h3><p id="pd"></p><div class="metals" id="pm"></div></div></div>
+ <a class="more" href="/web-design/live/metari/how-it-works/">Watch a whole board come apart</a></div></section>
+<section class="why" id="why"><div class="wrap"><h2>Sold blind, boards lose their value.</h2><div class="rows">
+ <div><canvas id="r1" aria-hidden="true"></canvas><h3>Price it before you sell it</h3><p>Know what a load is worth while you can still choose what to resell and what to refine.</p></div>
+ <div><canvas id="r2" aria-hidden="true"></canvas><h3>Reads dirty and damaged boards</h3><p>It works out value from what it sees. It doesn’t need to have seen that exact board before.</p></div>
+ <div><canvas id="r3" aria-hidden="true"></canvas><h3>A price both sides can trust</h3><p>Buyers and recyclers work from the same reading, so a deal rests on evidence instead of a guess.</p></div>
+ <div><canvas id="r4" aria-hidden="true"></canvas><h3>Then, better refining</h3><p>When you know exactly what’s coming down the belt, the chemistry can be tuned to it. That’s the part we’re building next.</p></div></div>
+ <a class="more" href="/web-design/live/metari/for-recyclers/">See a sample load report</a></div></section>
+<section class="pilot" id="pilot"><div class="wrap"><h2>Run your boards through ours.</h2><div class="row"><p>We’re setting up our first pilots with UK recyclers, starting in early 2027. Bring us a load and see what’s in it.</p><a class="btn" href="mailto:hello@example.com">Email us about a pilot</a></div></div><div class="fingers"></div></section>
+<section class="team" id="team"><div class="wrap"><h2>Four people who think binning gold is insane.</h2>
+ <div class="pcb"><svg id="tr" viewBox="0 0 1300 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="chip"><u></u><b>Alexander Wilson</b>Co-founder and CEO</div><div class="chip"><u></u><b>Siddharth Shewale</b>Co-founder, Head of Technology</div><div class="chip"><u></u><b>Titus Berendt</b>Co-founder, Head of Engineering</div><div class="chip"><u></u><b>Maher Chaabane</b>Co-founder, Head of Finance</div></div>
+ <div class="back"><span>$2.1M pre-seed, backed by</span><span>Skybound</span><span>Haatch</span><span>Ventures Together</span></div></div></section>
+</main>
+<footer><div class="wrap"><span class="logo" style="margin:0">Metari</span><span>Unit 16, 7–9 Ingate Place, London SW8 3NS</span><a href="mailto:hello@example.com">hello@example.com</a><p class="lo">A design concept by Layer One. Not affiliated with Metari Technologies. Boards and readings are drawn samples, not real results.</p></div></footer>
+<script src="/web-design/live/metari/site.js"></script><script>
+(function(){const cv=$('#belt');let w,h,g,B,scan,dist=0,last=0,cur=-1,on=false,BH;
+ function size(){const d=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;g=cv.getContext('2d');g.scale(d,d);const mob=w<900;BH=mob?h*.72:h*.76;scan=w*(mob?.42:.44);B=[];let x=-40;for(let i=0;i<9;i++){const b=makeBoard(i*13+4,BH*(.84+(i*7%5)*.04));b.x=x;x+=b.W+(mob?50:84);B.push(b)}B.total=x+40}
+ const POS=b=>{let x=(b.x-dist)%B.total;if(x<-b.W-60)x+=B.total;return x};
+ function draw(){g.fillStyle='#cfd5cc';g.fillRect(0,0,w,h);const mid=h*.5-5;g.strokeStyle='#bcc4ba';g.lineWidth=1;for(let x=-(dist%46);x<w;x+=46){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}g.fillStyle='#aab4a9';g.fillRect(0,0,w,7);g.fillRect(0,h-7,w,7);
+  let act=null;for(const b of B){const x=POS(b);if(x>w+20)continue;const y=mid-b.H/2;g.drawImage(b.c,x,y,b.W+16,b.H+20);if(x<scan&&x+b.W>scan)act=b;let res=0,rec=0;const tags=[];
+   for(const p of b.P){const cx=x+p.x+p.w/2;if(cx>scan)continue;const a=Math.min(1,(scan-cx)/46);p.res?res++:rec++;g.globalAlpha=a;const c=p.res?'#ffffff':'#ffc93f',m=4+(1-a)*9;g.strokeStyle=c;g.lineWidth=2.2;g.strokeRect(x+p.x-m,y+p.y-m,p.w+2*m,p.h+2*m);
+     if((p.k==='cpu'||p.k==='chip'||p.k==='conn')&&p.w>34){const t=p.res?'Resell':p.k==='conn'?'Gold':'Recover';g.font='600 13px Arch,sans-serif';const tw=g.measureText(t).width+12;tags.push([t,x+p.x-m-1,y+p.y-m-20,tw,c,a])}g.globalAlpha=1}
+   for(const [t,X,Y,tw,c,a] of tags){g.globalAlpha=a;g.font='600 13px Arch,sans-serif';g.fillStyle=c;g.fillRect(X,Y,tw,20);g.fillStyle='#032a1d';g.fillText(t,X+6,Y+14.5)}g.globalAlpha=1
+   if(act===b){b.a=res;b.b=rec}}
+  const q=g.createLinearGradient(scan-150,0,scan,0);q.addColorStop(0,'rgba(240,185,58,0)');q.addColorStop(1,'rgba(240,185,58,.34)');g.fillStyle=q;g.fillRect(scan-150,7,150,h-14);g.fillStyle='#f0b93a';g.fillRect(scan-2,0,4,h);
+  if(act){$('#rn').textContent='Reading board '+act.id;const f=(act.a+act.b)/act.P.length;$('#rc').textContent=Math.round(act.n*f);$('#rr').textContent=act.a;$('#rm').textContent=Math.max(0,Math.round(act.n*f)-act.a)}}
+ function loop(t){if(!on)return;const dt=Math.min(50,t-last);last=t;dist+=dt*.062;draw();requestAnimationFrame(loop)}
+ size();dist=360;draw();document.fonts.ready.then(draw);addEventListener('resize',()=>{size();draw()});
+ if(!RM)new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(cv)})();
+// ---- 22 of 100 ----
+(function(){const r=rng(31),s=new Set();while(s.size<22)s.add(r()*100|0);$('#hundred').innerHTML=Array.from({length:100},(_,i)=>`<i style="--i:${i}" class="${s.has(i)?'on':''}"></i>`).join('');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#hundred').classList.add('in');o.disconnect()}},{threshold:.3}).observe($('#hundred'))})();
+// ---- inspectable board ----
+(function(){const parts=[
+ ['Processor',330,170,190,190,1,'Intact and in demand, so it’s worth more whole than melted. Test it, then sell it on.',['Gold','Copper']],
+ ['Memory chips',620,80,190,120,1,'Working memory holds its price. If it fails a test, it goes to recovery instead.',['Gold','Silver']],
+ ['Edge connector',250,540,400,52,0,'The gold plating on these contacts is some of the easiest precious metal to recover.',['Gold','Nickel','Copper']],
+ ['Ceramic capacitors',610,290,220,92,0,'Tiny, and there are hundreds of them. Many contain palladium.',['Palladium','Silver','Nickel']],
+ ['Tantalum capacitors',70,330,170,100,0,'Often missed in a shredder. Pulled first, they can go to a tantalum refiner.',['Tantalum','Silver']],
+ ['Heat sink',70,80,200,170,0,'Clean aluminium. Take it off before shredding so it doesn’t dilute the rest.',['Aluminium']],
+ ['Power stage',610,430,220,84,0,'Heavy on copper, light on precious metal. Send it with the copper fraction.',['Copper','Tin']]];
+ let s='<defs><linearGradient id="lid" x2="1" y2="1"><stop stop-color="#eef2ef"/><stop offset=".5" stop-color="#b9c2be"/><stop offset="1" stop-color="#e2e8e4"/></linearGradient></defs>';const r=rng(77);
+ for(let i=0;i<120;i++){let x=r()*900,y=r()*540,d=r()*8|0,p=`M${x|0} ${y|0}`;for(let k=0;k<4;k++){const L=24+r()*90,a=d*Math.PI/4;x+=Math.cos(a)*L;y+=Math.sin(a)*L;p+=`L${x|0} ${y|0}`;d+=r()<.5?1:-1}s+=`<path d="${p}" fill="none" stroke="#11694a" stroke-width="2.4"/><circle cx="${x|0}" cy="${y|0}" r="3.6" fill="#d9a93a"/><circle cx="${x|0}" cy="${y|0}" r="1.6" fill="#0b4a33"/>`}
+ const chip=(x,y,w,h)=>{let o='';for(let i=6;i<w-4;i+=9)o+=`<rect x="${x+i}" y="${y-5}" width="5" height="${h+10}" fill="#c9cfcb"/>`;return o+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#1b1d20"/><circle cx="${x+10}" cy="${y+10}" r="3" fill="#50555b"/><rect x="${x+w*.3}" y="${y+h*.45}" width="${w*.4}" height="3" fill="#565b61"/>`};
+ const art=[p=>{let o=`<rect x="${p[1]}" y="${p[2]}" width="190" height="190" rx="5" fill="#1f5c45"/>`;for(let i=8;i<182;i+=9)o+=`<path d="M${p[1]+i} ${p[2]+4}v7M${p[1]+i} ${p[2]+179}v7M${p[1]+4} ${p[2]+i}h7M${p[1]+179} ${p[2]+i}h7" stroke="#e3b144" stroke-width="5"/>`;return o+`<rect x="${p[1]+32}" y="${p[2]+32}" width="126" height="126" rx="9" fill="url(#lid)"/>`},
+ p=>chip(630,92,76,40)+chip(724,92,76,40)+chip(630,152,76,40)+chip(724,152,76,40),
+ p=>{let o='';for(let x=262;x<640;x+=13)o+=`<rect x="${x}" y="548" width="8" height="52" fill="#e8b645"/>`;return o},
+ p=>{let o='';for(let y=0;y<4;y++)for(let x=0;x<8;x++){const X=622+x*26,Y=300+y*20;o+=`<rect x="${X}" y="${Y}" width="17" height="10" fill="#dcdcd6"/><rect x="${X+4}" y="${Y}" width="9" height="10" fill="#b08c5c"/>`}return o},
+ p=>{let o='';for(let y=0;y<2;y++)for(let x=0;x<3;x++){const X=82+x*52,Y=346+y*42;o+=`<rect x="${X}" y="${Y}" width="40" height="24" rx="2" fill="#e9a21f"/><rect x="${X}" y="${Y}" width="8" height="24" fill="#7c4a06"/>`}return o},
+ p=>{let o='<rect x="80" y="90" width="180" height="150" rx="3" fill="#8e9a96"/>';for(let x=86;x<254;x+=14)o+=`<rect x="${x}" y="90" width="8" height="150" fill="#dfe5e2"/>`;return o},
+ p=>{let o='';for(let i=0;i<3;i++)o+=`<rect x="${622+i*68}" y="444" width="56" height="56" rx="6" fill="#54595e"/><circle cx="${650+i*68}" cy="472" r="17" fill="#b8733a"/><circle cx="${650+i*68}" cy="472" r="7" fill="#54595e"/>`;return o}];
+ parts.forEach((p,i)=>s+=`<g class="part" role="button" tabindex="0" aria-pressed="false" aria-label="${p[0]}">${art[i](p)}<rect class="hit" x="${p[1]-4}" y="${p[2]-4}" width="${p[3]+8}" height="${p[4]+8}" rx="4"/></g>`);
+ $('#svg').innerHTML=s;const G=[...document.querySelectorAll('.part')];
+ function sel(i){G.forEach((g,k)=>g.setAttribute('aria-pressed',k===i));const p=parts[i];$('#pr').textContent=p[5]?'Resell':'Recover';$('#pr').className='route'+(p[5]?' r':'');$('#pn').textContent=p[0];$('#pd').textContent=p[6];$('#pm').innerHTML=p[7].map(m=>`<span>${m}</span>`).join('')}
+ G.forEach((g,i)=>{g.onclick=()=>sel(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i)}}});sel(2)})();
+
+// illustrations beside the four reasons
+const base=(g,w,h)=>{g.fillStyle='#cfd5cc';g.beginPath();g.roundRect(0,0,w,h,6);g.fill()};
+fit($('#r1'),.6,(g,w,h)=>{base(g,w,h);const b=makeBoard(4,h*.74),x=w*.3-b.W/2,y=h*.11;put(g,b,x,y);const X=w*.62,Y=h*.3,tw=w*.3,th=h*.4;g.strokeStyle='#0b2219';g.lineWidth=1.6;g.beginPath();g.moveTo(x+b.W-8,y+12);g.quadraticCurveTo(X-12,y+4,X+13,Y+th/2);g.stroke();g.fillStyle='#f0b93a';g.beginPath();g.moveTo(X,Y+th/2);g.lineTo(X+22,Y);g.lineTo(X+tw,Y);g.lineTo(X+tw,Y+th);g.lineTo(X+22,Y+th);g.closePath();g.fill();g.fillStyle='#cfd5cc';g.beginPath();g.arc(X+16,Y+th/2,4.5,0,7);g.fill();g.fillStyle='#032a1d';for(let i=0;i<3;i++)g.fillRect(X+31,Y+th*.27+i*th*.2,[tw*.44,tw*.44,tw*.26][i],4)});
+fit($('#r2'),.6,(g,w,h)=>{base(g,w,h);const b=makeBoard(30,h*.76),x=w/2-b.W/2,y=h*.1;put(g,b,x,y);dirt(g,x,y,b.W,b.H,5,110);g.fillStyle='#cfd5cc';g.beginPath();g.moveTo(x+b.W+9,y-3);g.lineTo(x+b.W-34,y-3);g.lineTo(x+b.W-25,y+13);g.lineTo(x+b.W-12,y+17);g.lineTo(x+b.W-9,y+34);g.lineTo(x+b.W+9,y+40);g.fill();outline(g,b,x,y,1)});
+fit($('#r3'),.6,(g,w,h)=>{base(g,w,h);const b=makeBoard(17,h*.6),s=Math.min(1,w*.4/b.W),y=h/2-b.H*s/2;[w*.27,w*.73].forEach(c=>{const x=c-b.W*s/2;put(g,b,x,y,s);outline(g,b,x,y,s)});g.fillStyle='#032a1d';g.fillRect(w/2-7,h/2-5,14,3);g.fillRect(w/2-7,h/2+2,14,3)});
+function grains(g,x,y,R,c,seed){g.fillStyle='rgba(3,42,29,.16)';g.beginPath();g.ellipse(x+3,y+5,R,R,0,0,7);g.fill();g.fillStyle='#f3f7f0';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle='#aab4a9';g.lineWidth=1.5;g.stroke();const r=rng(seed);for(let i=0;i<150;i++){const a=r()*6.3,d=Math.sqrt(r())*R*.7;g.fillStyle=c[r()*c.length|0];g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,R*(.05+r()*.07),0,7);g.fill()}}
+fit($('#r4'),.6,(g,w,h)=>{base(g,w,h);const R=w*.135;grains(g,w*.2,h/2,R,['#f0b93a','#d99b1c','#ffd873'],3);grains(g,w*.5,h/2,R,['#c96a34','#a9501f','#e08a52'],9);grains(g,w*.8,h/2,R,['#c3cbc8','#97a29e','#e6ebe8'],14)});
+// traces running between the four founders' chips
+(function(){const r=rng(12);let s='';for(let i=0;i<60;i++){let x=r()*1300,y=r()*330,d=r()*8|0,p=`M${x|0} ${y|0}`;for(let k=0;k<4;k++){const L=30+r()*110,a=d*Math.PI/4;x+=Math.cos(a)*L;y+=Math.sin(a)*L;p+=`L${x|0} ${y|0}`;d+=r()<.5?1:-1}s+=`<path d="${p}" fill="none" stroke="#0c6245" stroke-width="2.6"/><circle cx="${x|0}" cy="${y|0}" r="4" fill="#d9a93a"/><circle cx="${x|0}" cy="${y|0}" r="1.7" fill="#06452f"/>`}$('#tr').innerHTML=s})();
+
+</script></body></html>
