@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- name: Case45 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>The engine | Case45, a concept by Layer One</title>
+<link rel="preload" href="/assets/web-design/live/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web-design/live/case45/site.css"><script>(function(){function off(e,h){if(!/^(mailto:|tel:|https:\/\/wa\.me)/.test(h||""))return;e.preventDefault();e.stopImmediatePropagation();var t=document.getElementById("l1off")||document.body.appendChild(Object.assign(document.createElement("p"),{id:"l1off"}));t.setAttribute("role","status");t.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;margin:0;padding:10px 16px;border-radius:8px;background:#0b0d12;color:#fff;font:15px/1.4 system-ui,sans-serif;max-width:90vw";t.textContent="This is a concept, so contact links are switched off.";clearTimeout(t._t);t._t=setTimeout(function(){t.remove()},3200)}addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)off(e,a.getAttribute("href"))},true)})();</script></head><body>
+<div class="bar">Concept by Layer One, not the official Case45 site</div>
+<div class="shell">
+<header><div class="wrap"><a class="logo" href="/web-design/live/case45/">Case45</a><nav id="nav" aria-label="Main"><a href="/web-design/live/case45/engine/" aria-current=page>The engine</a><a href="/web-design/live/case45/evidence/">Evidence</a><a href="/web-design/live/case45/#use">Who it helps</a><a class="only-m" href="mailto:hello@example.com">Contact</a></nav><button class="mb" aria-expanded="false" aria-controls="nav">Menu</button><a class="btn" href="mailto:hello@example.com">Contact</a></div></header>
+<main>
+<section class="phead"><div class="wrap row"><h1>Three questions, asked of every cell.</h1><p class="lede">A pathologist’s slide holds more than the eye can count. The engine finds the immune cells in the tissue, then measures how they sit against the tumor.</p></div></section>
+<section class="wrap reader"><div class="modes" id="modes">
+ <button class="mode" aria-pressed="false"><b>The sample</b><span>Routine tissue, stained with hematoxylin and eosin. The same slide a hospital makes at diagnosis.</span></button>
+ <button class="mode" aria-pressed="true"><b>How many?</b><span>Every tumor-infiltrating lymphocyte, counted. More of them usually means the immune system has noticed.</span></button>
+ <button class="mode" aria-pressed="false"><b>How close?</b><span>The distance from each immune cell to the nearest nest of tumor. A crowd outside the wall is not the same as a crowd inside it.</span></button>
+ <button class="mode" aria-pressed="false"><b>How clustered?</b><span>Where they gather into hotspots. In APHINITY, hotspot scores added information that density alone did not.</span></button></div>
+ <div class="stage" id="stage" role="img" aria-label="Generated tissue illustration that changes with the selected question"><output id="out" aria-live="polite"></output></div></section>
+<section class="never"><div class="wrap"><ul><li>Never retrained.</li><li>Never fine-tuned.</li><li>Never re-thresholded.</li></ul><p>That is what zero-shot means here. Across nine phase III trials, the model met every patient for the first time, exactly as it would in a clinic.</p></div></section>
+<section class="sec"><div class="wrap"><h2>From glass to an answer.</h2>
+ <ol class="path"><li><canvas id="p1" aria-hidden="true"></canvas><h3>A slide that exists</h3><p>Taken at diagnosis. No extra biopsy.</p></li><li><canvas id="p2" aria-hidden="true"></canvas><h3>Scanned</h3><p>The glass becomes an image, down to single cells.</p></li><li><canvas id="p3" aria-hidden="true"></canvas><h3>Mapped</h3><p>Tumor, immune and stromal cells, each with a place.</p></li><li><canvas id="p4" aria-hidden="true"></canvas><h3>Read forward</h3><p>How the cancer is likely to progress, and respond.</p></li></ol>
+ <div class="labs" style="margin-top:clamp(90px,10vw,150px)"><div><h3>Built in London</h3><p>Headquarters at King’s Cross.</p></div><div><h3>Run in Houston</h3><p>A CLIA-certified, CAP-accredited laboratory in the Texas Medical Center.</p></div></div>
+</div></section></main><section class="end"><canvas id="endc" aria-hidden="true"></canvas><div class="wrap"><h2>See how it held up.</h2><a class="btn" href="/web-design/live/case45/evidence/">Read the evidence</a>
+<footer><div><strong>Case45</strong>One predictive engine for personalized care and drug development.</div><div><strong>London</strong>5 Beaconsfield Street, King’s Cross, N1C 4EW</div><div><strong>Houston</strong>2450 Holcombe Blvd, Suite J-234, TX 77021</div><div><strong>Investors</strong><a href="mailto:hello@example.com">hello@example.com</a></div><p class="lo">A design concept by Layer One. Not affiliated with Case45. Tissue images are generated illustrations, not patient data.</p></footer></div></section>
+</div>
+<script src="/web-design/live/case45/site.js"></script><script>
+(function(){const st=$('#stage'),W=1280,H=960,s=20,L={c:cells(W,H,s,31),seed:31},im=L.c.filter(p=>p.t===1),tu=L.c.filter(p=>p.t===0),out=$('#out');
+ const near=im.map(p=>{let d=1e9,q=null;for(const t of tu){const k=(t.x-p.x)**2+(t.y-p.y)**2;if(k<d){d=k;q=t}}return{p,q,d:Math.sqrt(d)}});
+ const layer=f=>{const c=mk(W,H);f(c,c.getContext('2d'));st.insertBefore(c,out);return c};
+ const base=g=>{g.fillStyle='#160a31';g.fillRect(0,0,W,H);for(const p of L.c)if(p.t!==1){g.fillStyle=p.t?'#4a3a72':'#5f479c';g.globalAlpha=p.t?.6:.62;g.beginPath();g.arc(p.x,p.y,p.t?p.s*.4:p.s*.66,0,7);g.fill()}g.globalAlpha=1};
+ const dot=(g,p,c,r)=>{g.fillStyle=c;g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill()};
+ // density on a coarse grid, for hotspots
+ const G=40,cols=W/G|0,rows=H/G|0,den=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=(i+.5)*G,y=(j+.5)*G;let v=0;for(const p of im){const d=((p.x-x)**2+(p.y-y)**2)/(2*46*46);if(d<6)v+=Math.exp(-d)}den.push({x,y,v})}
+ const peaks=[];[...den].sort((a,b)=>b.v-a.v).forEach(d=>{if(peaks.length<7&&d.x>190&&d.y>90&&d.x<W-190&&d.y<H-90&&!peaks.some(q=>Math.hypot(q.x-d.x,q.y-d.y)<210))peaks.push(d)});
+ const inHot=im.filter(p=>peaks.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<88)).length,close=near.filter(n=>n.d<s*1.6).length;
+ const C=[layer(c=>stained(c,W,H,L)),
+ layer((c,g)=>{base(g);im.forEach(p=>dot(g,p,'#ff7fa8',p.s*1.15))}),
+ layer((c,g)=>{base(g);g.lineWidth=2;near.forEach(n=>{const k=Math.min(1,n.d/(s*5));g.strokeStyle=k<.33?'#ffd0de':k<.66?'#e06b95':'#8a4a86';g.beginPath();g.moveTo(n.p.x,n.p.y);g.lineTo(n.q.x,n.q.y);g.stroke()});near.forEach(n=>dot(g,n.p,n.d<s*1.6?'#fff':'#ff7fa8',n.p.s))}),
+ layer((c,g)=>{base(g);peaks.forEach((q,i)=>{const r=g.createRadialGradient(q.x,q.y,0,q.x,q.y,150);r.addColorStop(0,'rgba(255,127,168,.62)');r.addColorStop(1,'rgba(255,127,168,0)');g.fillStyle=r;g.fillRect(q.x-150,q.y-150,300,300)});im.forEach(p=>dot(g,p,peaks.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<88)?'#fff':'#c06a94',p.s));g.strokeStyle='#fff';g.lineWidth=2.5;peaks.forEach(q=>{g.beginPath();g.arc(q.x,q.y,88,0,7);g.stroke()})})];
+ const T=[['H&E','What a pathologist sees'],[im.length.toLocaleString('en-US'),'immune cells in this illustration'],[Math.round(close/im.length*100)+'%','of them touching a tumor nest'],[peaks.length,'hotspots, holding '+Math.round(inHot/im.length*100)+'% of immune cells']];
+ const B=[...document.querySelectorAll('.mode')];function sel(i){B.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));C.forEach((c,k)=>c.classList.toggle('on',k===i));out.innerHTML='<strong>'+T[i][0]+'</strong>'+T[i][1]}
+ B.forEach((b,i)=>b.onclick=()=>sel(i));sel(1)})();
+const card=(g,w,h,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(0,0,w,h,14);g.fill()};
+fit($('#p1'),.78,(g,w,h)=>{card(g,w,h,'#fbeef4');slide(g,w*.09,h*.29,w*.82,h*.42,5,{on:1})});
+fit($('#p2'),.78,(g,w,h)=>{card(g,w,h,'#fbeef4');slide(g,w*.09,h*.29,w*.82,h*.42,5,{on:1});const q=g.createLinearGradient(w*.34,0,w*.62,0);q.addColorStop(0,'rgba(91,47,158,0)');q.addColorStop(1,'rgba(91,47,158,.34)');g.fillStyle=q;g.fillRect(w*.34,h*.2,w*.28,h*.6);g.fillStyle='#5b2f9e';g.fillRect(w*.62,h*.2,2.5,h*.6)});
+fit($('#p3'),.78,(g,w,h)=>{card(g,w,h,'#fbeef4');slide(g,w*.09,h*.29,w*.82,h*.42,5,{on:1,map:1})});
+fit($('#p4'),.78,(g,w,h)=>{card(g,w,h,'#1a0d38');const x0=w*.13,y0=h*.52;for(let i=0;i<11;i++){const k=(i-5)/5,y=y0+k*h*.34;g.strokeStyle=i===3?'#f2a7c0':'rgba(168,132,255,.42)';g.lineWidth=i===3?3:1.3;g.beginPath();g.moveTo(x0,y0);g.bezierCurveTo(w*.42,y0,w*.5,y,w*.87,y);g.stroke();g.fillStyle=i===3?'#f2a7c0':'#7d6cad';g.beginPath();g.arc(w*.87,y,i===3?6:3,0,7);g.fill()}g.fillStyle='#fff';g.beginPath();g.arc(x0,y0,7,0,7);g.fill()});
+
+</script></body></html>

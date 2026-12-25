@@ -3,7 +3,7 @@
 import http.server, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-REDIRECTS = {"/clients": "/experience", "/blog": "/writing", "/blog-librarian-vs-leader": "/writing/librarian-vs-leader", "/index": "/"}
+REDIRECTS = {"/clients": "/experience", "/blog": "/writing", "/blog-librarian-vs-leader": "/writing/librarian-vs-leader", "/index": "/", "/webdesign": "/web-design"}
 
 
 class H(http.server.SimpleHTTPRequestHandler):

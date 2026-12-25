@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- name: Metari -->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>How it works | Metari, a concept by Layer One</title>
+<link rel="preload" href="/assets/web-design/live/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web-design/live/metari/site.css"><script>(function(){function off(e,h){if(!/^(mailto:|tel:|https:\/\/wa\.me)/.test(h||""))return;e.preventDefault();e.stopImmediatePropagation();var t=document.getElementById("l1off")||document.body.appendChild(Object.assign(document.createElement("p"),{id:"l1off"}));t.setAttribute("role","status");t.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;margin:0;padding:10px 16px;border-radius:8px;background:#0b0d12;color:#fff;font:15px/1.4 system-ui,sans-serif;max-width:90vw";t.textContent="This is a concept, so contact links are switched off.";clearTimeout(t._t);t._t=setTimeout(function(){t.remove()},3200)}addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)off(e,a.getAttribute("href"))},true)})();</script></head><body>
+<div class="bar">Concept by Layer One, not the official Metari site</div>
+<section class="ph"><div class="wrap"><header><a class="logo" href="/web-design/live/metari/">Metari</a><nav id="nav" aria-label="Main"><a href="/web-design/live/metari/how-it-works/" aria-current=page>How it works</a><a href="/web-design/live/metari/for-recyclers/">For recyclers</a><a href="/web-design/live/metari/#team">Team</a><a class="only-m" href="/web-design/live/metari/#pilot">Join a pilot</a></nav><button class="mb" aria-expanded="false" aria-controls="nav">Menu</button><a class="btn" href="/web-design/live/metari/#pilot">Join a pilot</a></header><div class="top"><h1>One board, taken apart by eye.</h1><p>No shredder, no lab sample. Metari’s cameras work out what’s on a board, what it’s made of, and where each part should go. Scroll to follow one through.</p></div></div></section>
+<main><section class="scrolly"><div class="wrap"><div class="pin"><canvas id="ex" role="img" aria-label="A circuit board is scanned, its parts are outlined, coloured by metal, then sorted into resell and recover trays"></canvas></div>
+ <div id="beats"><div class="beat"><h2>It arrives looking like scrap.</h2><p>Dusty, scratched, and mixed in with hundreds that look just the same.</p></div>
+ <div class="beat"><h2>First, find every part.</h2><p>Processors, memory, connectors, and the capacitors smaller than a grain of rice.</p></div>
+ <div class="beat"><h2>Then, what it’s made of.</h2><p>Gold on the contacts. Palladium in the ceramics. Tantalum, copper and aluminium across the rest.</p></div>
+ <div class="beat"><h2>Now you can choose.</h2><p>Working parts go to resale, where they’re worth more whole. The rest goes to the refiner that wants that metal.</p></div></div></div></section>
+<section class="duo"><div class="wrap"><h2>Built for a real yard, not a clean bench.</h2><div class="g"><div><canvas id="d1" aria-hidden="true"></canvas><h3>It can be filthy</h3><p>Boards come in dirty, cracked and half stripped. Metari reads what’s visible, and works from there.</p></div><div><canvas id="d2" aria-hidden="true"></canvas><h3>It can be unfamiliar</h3><p>It doesn’t need to have seen that exact board before. An unknown board is still a set of parts it can read.</p></div></div></div></section>
+<section class="pilot" id="pilot"><div class="wrap"><h2>Run your boards through ours.</h2><div class="row"><p>We’re setting up our first pilots with UK recyclers, starting in early 2027. Bring us a load and see what’s in it.</p><a class="btn" href="mailto:hello@example.com">Email us about a pilot</a></div></div><div class="fingers"></div></section></main>
+<footer><div class="wrap"><span class="logo" style="margin:0">Metari</span><span>Unit 16, 7–9 Ingate Place, London SW8 3NS</span><a href="mailto:hello@example.com">hello@example.com</a><p class="lo">A design concept by Layer One. Not affiliated with Metari Technologies. Boards and readings are drawn samples, not real results.</p></div></footer>
+<script src="/web-design/live/metari/site.js"></script><script>
+(function(){const cv=$('#ex'),B=makeBoard(4,520,true),MC={Gold:'#f0b93a',Copper:'#d4763c',Palladium:'#e8eeea',Tantalum:'#8fb9ff',Aluminium:'#9fb0a8'};let g,w,h,s,ox,oy,T=0,to=0;
+ B.all.forEach(p=>p.res=['cpu','chip','mem'].includes(p.k)&&p.o>.12);const mob=()=>innerWidth<900;
+ function lay(){// tray positions, in screen units
+  const flow=(list,x0,y0,W,k)=>{let x=x0,y=y0,row=0;for(const p of list){const a=p.w*k,b=p.h*k;if(x+a>x0+W){x=x0;y+=row+9;row=0}p.tx=x;p.ty=y;p.tk=k;x+=a+9;row=Math.max(row,b)}return y+row};
+  const big=(a,b)=>b.w*b.h-a.w*a.h,top=mob()?34:58,pad=w*.055;let k=s*1.45;const R=B.all.filter(p=>p.res).sort(big),M=['Copper','Gold','Tantalum','Aluminium','Palladium'];while(flow(R,pad,h*.02+top,w*.9,k)>h*.475)k*=.95;let q=s*1.5;const rec=B.all.filter(p=>!p.res).sort((a,b)=>M.indexOf(a.metal)-M.indexOf(b.metal)||big(a,b));while(flow(rec,pad,h*.515+top,w*.9,q)>h*.965)q*=.95}
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=Math.min(w*.94,innerHeight*(innerWidth<900?.48:.84));cv.style.height=h+'px';cv.width=w*d;cv.height=h*d;g=cv.getContext('2d');g.scale(d,d);s=Math.min(h*(mob()?.8:.86)/B.H,w*.9/B.W);ox=(w-B.W*s)/2;oy=(h-B.H*s)/2;lay();draw()};
+ const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x*x*(3-2*x);
+ function draw(){g.clearRect(0,0,w,h);const a1=ez(cl(T-.15)),a2=ez(cl(T-1.15)),a3=ez(cl((T-2.05)/.75));
+  if(a3>0){g.globalAlpha=a3;g.fillStyle='#0a3b29';g.beginPath();g.roundRect(w*.015,h*.02,w*.97,h*.47,8);g.roundRect(w*.015,h*.515,w*.97,h*.465,8);g.fill();g.font=`620 ${mob()?16:22}px Arch,sans-serif`;g.fillStyle='#f3f7f0';g.fillText('Resell',w*.055,h*.02+(mob()?23:36));g.fillStyle='#f0b93a';g.fillText('Recover',w*.055,h*.515+(mob()?23:36));g.globalAlpha=1}
+  g.globalAlpha=1-a3;g.drawImage(B.c,ox,oy,(B.W+16)*s,(B.H+20)*s);g.globalAlpha=1;
+  B.all.forEach((p,i)=>{const q=ez(cl(a3*1.5-(i%17)/34)),X=(ox+p.x*s)*(1-q)+p.tx*q,Y=(oy+p.y*s)*(1-q)+p.ty*q-Math.sin(q*Math.PI)*h*.05,k=s*(1-q)+p.tk*q;
+   g.save();g.translate(X,Y);g.scale(k,k);g.translate(-p.x,-p.y);part(g,p);
+   const tint=a2*(1-a3);if(tint>0&&!0){g.globalAlpha=tint*.88;g.fillStyle=MC[p.metal];g.fillRect(p.x-1,p.y-1,p.w+2,p.h+2);g.globalAlpha=1}
+   const o=a1*(1-a2)*Math.min(1,cl(T*2.2-p.x/B.W)*2);if(o>0){g.globalAlpha=o;g.strokeStyle=p.k==='mlcc'?'rgba(255,201,63,.95)':'#fff';g.lineWidth=(p.k==='mlcc'?1.1:2)/k*s;const m=p.k==='mlcc'?1.5:4;g.strokeRect(p.x-m,p.y-m,p.w+2*m,p.h+2*m);g.globalAlpha=1}g.restore()});
+  if(T<1.2){g.globalAlpha=1-cl(T*1.1-.1);dirt(g,ox,oy,B.W*s,B.H*s,8,130);g.globalAlpha=1}
+  const k=a1*(1-ez(cl(T*1.5-1.1)));if(k>.02&&T<1.2){const x=ox+B.W*s*cl(T*1.15);g.globalAlpha=k;g.fillStyle='#f0b93a';g.fillRect(x-2,oy-16,4,B.H*s+32);g.globalAlpha=1}
+  const lg=a2*(1-a3);if(lg>0){g.globalAlpha=lg;g.font=`600 ${mob()?11:15}px Arch,sans-serif`;const K=Object.keys(MC),gp=mob()?25:38,tot=K.reduce((q,m)=>q+g.measureText(m).width+gp,0),y=Math.min(h-14,oy+B.H*s+26);let x=(w-tot)/2+8;K.forEach(m=>{g.fillStyle=MC[m];const z=mob()?9:14;g.fillRect(x,y-z+1,z,z);g.fillStyle='#f3f7f0';g.fillText(m,x+z+5,y);x+=g.measureText(m).width+gp});g.globalAlpha=1}}
+ const bs=[...document.querySelectorAll('.beat')];
+ function read(){const c=innerHeight*(innerWidth<900?.72:.5);let best=0,v=0;bs.forEach((b,i)=>{const r=b.getBoundingClientRect(),m=innerWidth<900?r.top+60:(r.top+r.bottom)/2;b.on=Math.abs(m-c);if(b.on<bs[best].on||i===0)best=i;v+=cl((c-m)/r.height+1)});to=Math.max(0,Math.min(3.1,v-1));bs.forEach((b,i)=>b.classList.toggle('on',i===best))}
+ function tick(){if(Math.abs(to-T)>.003){T+=(to-T)*(RM?1:.14);draw();requestAnimationFrame(tick)}else run=false}let run=false;
+ addEventListener('scroll',()=>{read();if(!run){run=true;requestAnimationFrame(tick)}},{passive:true});addEventListener('resize',size);size();read();T=to;draw();document.fonts.ready.then(draw)})();
+const bg=(g,w,h)=>{g.fillStyle='#cfd5cc';g.fillRect(0,0,w,h);g.strokeStyle='#bcc4ba';for(let x=0;x<w;x+=46){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}};
+fit($('#d1'),.62,(g,w,h)=>{bg(g,w,h);const b=makeBoard(30,h*.78),x=w/2-b.W/2,y=h*.1;put(g,b,x,y);dirt(g,x,y,b.W,b.H,5,150);outline(g,b,x,y,1)});
+fit($('#d2'),.62,(g,w,h)=>{bg(g,w,h);[56,17,43].forEach((k,i)=>{const b=makeBoard(k,h*.56),x=w*[.2,.52,.84][i]-b.W/2,y=h*[.26,.12,.32][i];put(g,b,x,y);if(i===1)outline(g,b,x,y,1)})});
+
+</script></body></html>

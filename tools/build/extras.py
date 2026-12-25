@@ -49,7 +49,8 @@ def _git(*args):
 
 pages = sorted(p for p in (os.path.relpath(x, OUT) for x in glob.glob(os.path.join(OUT, "*.html")) + glob.glob(os.path.join(OUT, "work", "*.html"))
                                                        + glob.glob(os.path.join(OUT, "writing", "*.html")) + glob.glob(os.path.join(OUT, "writing", "topics", "*.html"))
-                                                       + glob.glob(os.path.join(OUT, "lab", "*.html")) + glob.glob(os.path.join(OUT, "services", "*.html")))
+                                                       + glob.glob(os.path.join(OUT, "lab", "*.html")) + glob.glob(os.path.join(OUT, "services", "*.html"))
+                                                       + glob.glob(os.path.join(OUT, "web-design", "*.html")))
                if p != "404.html")
 urls = ""
 for p in pages:
