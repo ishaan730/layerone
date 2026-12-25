@@ -351,7 +351,7 @@ C("indices", name="Indices", ind="software", field="AI web agents", place="Edinb
   test="Letting visitors choose which published task to replay."),
 ]
 CASE = {c["slug"]: c for c in CASES}
-# the order round the wheel: neighbours should differ in colour
-WHEEL = ["laronix", "collamo", "orbitaid", "lorikeet", "indices", "case45", "chargze", "metari", "mainrose", "thermai", "measurem", "nichem", "earthen", "capquest", "plutas"]
+# the order along the shelf: neighbours should differ in colour
+SHELF = ["laronix", "collamo", "orbitaid", "lorikeet", "indices", "case45", "chargze", "metari", "mainrose", "thermai", "measurem", "nichem", "earthen", "capquest", "plutas"]
 FEATURED = ["laronix", "measurem", "lorikeet", "mainrose", "orbitaid", "metari"]
-assert sorted(WHEEL) == sorted(CASE), "every case study needs a place on the wheel"
+assert sorted(SHELF) == sorted(CASE), "every case study needs a place on the shelf"

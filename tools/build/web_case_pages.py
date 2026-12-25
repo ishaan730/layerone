@@ -7,7 +7,7 @@ Pictures and films: assets/web-design/cases/<slug>/, made by tools/web-design/ca
 import gzip, re
 from common import *
 from optimize import crumbs, ld, ORG_ID
-from web_cases import CASES, CASE, WHEEL, INDUSTRIES
+from web_cases import CASES, CASE, SHELF, INDUSTRIES
 
 IND = dict(INDUSTRIES)
 STOP = '<button class="wd-stop" type="button" data-stop aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/><path class="i-play" d="M4.5 2.8v10.4L13 8z"/></svg><span>Pause motion</span></button>'
@@ -77,7 +77,7 @@ def code_kb(slug):
 
 def page(c):
     s, nm, idea = c["slug"], c["name"], c["idea"]
-    nxt = CASE[WHEEL[(WHEEL.index(s) + 1) % len(WHEEL)]]
+    nxt = CASE[SHELF[(SHELF.index(s) + 1) % len(SHELF)]]
     n_pages = "One page" if c["pages"] == 1 else f'{["", "", "Two", "Three", "Four", "Five"][c["pages"]]} pages'
     who = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in c["who"])
     chose = "".join(f'<li data-in><p class="wc-yes">{a}</p><p class="wc-no"><span class="sr">instead of </span><s>{b}</s></p><p class="wc-why">{w}</p></li>' for a, b, w in c["chose"])

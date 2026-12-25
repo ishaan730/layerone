@@ -3,7 +3,7 @@
 Kept apart from the design systems site on purpose: its own top bar, its own styles (assets/web-design.css) and
 script (assets/web-design.js), and no entry in the main navigation. Direction: .claude/skills/layer-one-site/SKILL.md.
 
-The page is a way into the fifteen case studies (web_cases.py, web_case_pages.py): a wheel of their screens, six stacked
+The page is a way into the fifteen case studies (web_cases.py, web_case_pages.py): a shelf of coloured sheets, one per project, six stacked
 chapters, then all fifteen by industry. Fifteen smaller concepts follow, in GROUPS below.
 
 Every site shown is a concept. `kind` decides the label, and the label is always visible:
@@ -14,7 +14,7 @@ Images for the smaller concepts: assets/web-design/<slug>/{1,2,3}.webp (1800 x 1
 import re
 from common import *
 from optimize import crumbs, ld, ORG_ID
-from web_cases import CASES, CASE, WHEEL, FEATURED, INDUSTRIES
+from web_cases import CASES, CASE, SHELF, FEATURED, INDUSTRIES
 from web_case_pages import bar, foot, files, faces, film, media, theme, STOP, curly
 
 BASE = "assets/web-design"
@@ -174,10 +174,23 @@ def sheet(p):
 
 count = len(CASES)
 low = lambda t: t if t[:2].isupper() else t[0].lower() + t[1:]
-names = "".join(
-    f'''<li><a href="web-design/{c["slug"]}.html" data-w="{c["slug"]}" data-name="{c["name"]}" data-f="{c["f"]}" data-ft="{c["ft"]}" data-field="{c["field"]}" data-idea="{c["idea"]}" data-line="{c["line"]}" data-font="'L1 {c["font"][0]}', sans-serif" data-weight="{c["font"][2]}" data-stretch="{c.get("stretch", 100)}%" data-src="{media(c["slug"], "film-s.mp4")}" data-img="{media(c["slug"], "film-s.webp")}">{c["name"].replace(" Therapeutics", "").replace(" Industries", "")}</a></li>'''
-    for c in (CASE[s] for s in WHEEL))
-first = CASE[WHEEL[0]]
+def short(c):
+    return c["name"].replace(" Therapeutics", "").replace(" Industries", "")
+
+
+def leaf(c, i):
+    """One project on the shelf: a spine that's always visible, and the screen that shows when the sheet is open."""
+    href, m = f'web-design/{c["slug"]}.html', lambda n: media(c["slug"], n)
+    src = f'src="{m("film.webp")}" fetchpriority="high"' if i == 0 else f'data-src="{m("film.webp")}" data-small="{m("film-s.webp")}"'
+    return f'''<li class="wd-sheet-p{" open" if i == 0 else " after"}" data-morph-box style="--i:{i};{theme(c)}">
+      <a class="wd-spine" href="{href}" data-morph aria-label="{c["name"]}, {low(c["field"])}: case study"><b>{short(c)}</b><span>{c["field"]}</span></a>
+      <div class="wd-leaf"{"" if i == 0 else " inert"}>
+        <div class="wd-leaf-shot" data-from data-film="{m("film.mp4")}" data-film-s="{m("film-s.mp4")}"><img {src} alt="{c["name"]} home page" width="1280" height="800"></div>
+        <div class="wd-leaf-cap"><div><p class="wd-leaf-idea">{c["idea"]}</p><p>{c["line"]}</p></div><a class="pill pill--lg" href="{href}" data-morph>Open the case study {ARROW}</a></div>
+      </div></li>'''
+
+
+shelf = "".join(leaf(CASE[k], i) for i, k in enumerate(SHELF))
 
 
 def chapter(c):
@@ -203,20 +216,13 @@ faqs = "".join(f'<section><h3>{g}</h3><div class="faq">' + "".join(f"<details><s
 FAQS = [(q, curly(re.sub("<[^>]+>", "", a))) for _, qs in FAQ_GROUPS for q, a in qs]
 
 body = f'''<main id="main">
-<section class="wd-hero" data-wheel style="--f:{first["f"]};--ft:{first["ft"]}">
+<section class="wd-hero" data-shelf aria-label="Layer One web design">
   <div class="wd-hero-top">
     <h1>Websites that show what you make</h1>
     <div><p>Layer One is a web design agency for startups and established businesses. We find the one thing your visitors need to understand, then build a site where they can see it for themselves.</p>
-    <div class="btn-row"><a class="pill pill--lg wd-solid" href="{CAL}" target="_blank" rel="noopener">Book a call {ARROW}</a><a class="pill pill--lg wd-ghost" href="#work">See the work</a></div></div>
+    <div class="btn-row"><a class="pill pill--lg wd-solid" href="{CAL}" target="_blank" rel="noopener">Book a call {ARROW}</a><a class="pill pill--lg wd-ghost" href="#work">See the work</a>{STOP}</div></div>
   </div>
-  <div class="wd-ring"><canvas aria-hidden="true"></canvas><img data-flat src="{media(first["slug"], "film-s.webp")}" alt="{first["name"]} home page" width="800" height="500"><div class="wd-ghosted" data-from hidden></div></div>
-  <div class="wd-now">
-    <button class="wd-arrow" type="button" data-prev aria-label="Previous project">{ARROW}</button>
-    <div data-cap data-morph-box><p data-name>{first["name"]}, {low(first["field"])}</p><p class="wd-now-idea" data-idea style="font-family:'L1 {first["font"][0]}', sans-serif;font-weight:{first["font"][2]}">{first["idea"]}</p><p data-line>{first["line"]}</p>
-      <a class="pill pill--lg wd-solid" data-open-case href="web-design/{first["slug"]}.html">Open the case study {ARROW}</a></div>
-    <button class="wd-arrow" type="button" data-next aria-label="Next project">{ARROW}</button>
-  </div>
-  <nav class="wd-names" aria-label="Case studies"><ul>{names}</ul>{STOP}</nav>
+  <ul class="wd-shelf" style="--n:{len(SHELF)}" aria-label="Case studies">{shelf}</ul>
 </section>
 
 <section class="wd-six" id="work" aria-labelledby="six-t">
