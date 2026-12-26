@@ -11,7 +11,7 @@ INDUSTRY = dict(lorikeet="Biotechnology", mainrose="Beauty and fragrance", metar
 # titles follow the ones already on the profile: name | what a buyer would search for (Concept)
 TITLE = dict(lorikeet="Biotech Website with an Interactive Drug Explainer", mainrose="Fragrance Website with a Day-Long Scent Timeline", metari="Industrial AI Website with a Live Board Inspector", orbitaid="Space Website with an Interactive Fuel Chart",
              measurem="Sports Analytics Website with a Live Pitch", laronix="Medical Device Website with an Interactive Voice Demo", collamo="SaaS Website with a Working Review Demo", case45="Cancer AI Website with a Live Tissue Lens",
-             chargze="EV Charging Website with a Route Planner", indices="AI Developer Tool Website with a Replayable Race", thermai="Cloud GPU Website with an Interactive Street", earthen="Clean Energy Website with a Savings Calculator",
+             chargze="EV Charging Website with an Interactive Route Map", indices="AI Developer Tool Website with a Replayable Race", thermai="Cloud GPU Website with an Interactive Street", earthen="Clean Energy Website with a Savings Calculator",
              capquest="Fintech Website with a Live Round Calculator", nichem="Chemicals Website with a Sample Request Builder", plutas="Climate Insurance Website with a Rain Simulator")
 SKILLS = ["Interaction Designer", "Product Designer", "Web Designer"]; TOOLS = ["HTML", "CSS", "JavaScript"]
 q = lambda s: s.replace("'", "’")

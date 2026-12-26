@@ -1,4 +1,4 @@
-# Chargze | EV Charging Website with a Route Planner (Concept)
+# Chargze | EV Charging Website with an Interactive Route Map (Concept)
 
 - **Preview description:** An EV network explained through one route with a gap in it. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
