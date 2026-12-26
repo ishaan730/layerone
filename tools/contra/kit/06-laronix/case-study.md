@@ -1,8 +1,8 @@
-# Laronix: Say hello again
+# Laronix | Medical Device Website with an Interactive Voice Demo (Concept)
 
 - **Preview description:** A medical device site that opens with a phone call home. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Medical devices
 - **Client field:** leave empty (concept)

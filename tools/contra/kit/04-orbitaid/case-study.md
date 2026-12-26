@@ -1,8 +1,8 @@
-# OrbitAID: Good satellites die with an empty tank
+# OrbitAID | Space Website with an Interactive Fuel Chart (Concept)
 
 - **Preview description:** A space company introduced by the problem, not the rocket. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Space
 - **Client field:** leave empty (concept)

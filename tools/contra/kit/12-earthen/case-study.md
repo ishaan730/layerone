@@ -1,8 +1,8 @@
-# EarthEn: Your factory makes heat all day. Keep it.
+# EarthEn | Clean Energy Website with a Savings Calculator (Concept)
 
 - **Preview description:** An industrial heat battery that a plant manager can size in a minute. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Clean energy
 - **Client field:** leave empty (concept)

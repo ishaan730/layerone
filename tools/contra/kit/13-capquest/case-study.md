@@ -1,8 +1,8 @@
-# CapQuest: Know what you’ll own before you sign
+# CapQuest | Fintech Website with a Live Round Calculator (Concept)
 
 - **Preview description:** Cap table software you can use before you book the demo. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Fintech and SaaS
 - **Client field:** leave empty (concept)

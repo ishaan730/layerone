@@ -8,7 +8,12 @@ from web_cases import CASE
 ORDER = ["lorikeet", "mainrose", "metari", "orbitaid", "measurem", "laronix", "collamo", "case45", "chargze", "indices", "thermai", "earthen", "capquest", "nichem", "plutas"]
 INDUSTRY = dict(lorikeet="Biotechnology", mainrose="Beauty and fragrance", metari="Recycling and AI", orbitaid="Space", measurem="Sports technology", laronix="Medical devices", collamo="SaaS and marketing",
                 case45="Healthcare AI", chargze="Electric vehicles", indices="Developer tools and AI", thermai="Cloud and clean energy", earthen="Clean energy", capquest="Fintech and SaaS", nichem="Chemicals and textiles", plutas="Insurance and climate")
-SKILLS = ["Web Design", "UI Design", "Interaction Design", "Front-End Development"]; TOOLS = ["HTML", "CSS", "JavaScript"]
+# titles follow the ones already on the profile: name | what a buyer would search for (Concept)
+TITLE = dict(lorikeet="Biotech Website with an Interactive Drug Explainer", mainrose="Fragrance Website with a Day-Long Scent Timeline", metari="Industrial AI Website with a Live Board Inspector", orbitaid="Space Website with an Interactive Fuel Chart",
+             measurem="Sports Analytics Website with a Live Pitch", laronix="Medical Device Website with an Interactive Voice Demo", collamo="SaaS Website with a Working Review Demo", case45="Cancer AI Website with a Live Tissue Lens",
+             chargze="EV Charging Website with a Route Planner", indices="AI Developer Tool Website with a Replayable Race", thermai="Cloud GPU Website with an Interactive Street", earthen="Clean Energy Website with a Savings Calculator",
+             capquest="Fintech Website with a Live Round Calculator", nichem="Chemicals Website with a Sample Request Builder", plutas="Climate Insurance Website with a Rain Simulator")
+SKILLS = ["Interaction Designer", "Product Designer", "Web Designer"]; TOOLS = ["HTML", "CSS", "JavaScript"]
 q = lambda s: s.replace("'", "’")
 
 
@@ -52,7 +57,7 @@ if __name__ == "__main__":
     out = sys.argv[1]; data = []
     for n, s in enumerate(ORDER, 1):
         c = CASE[s]; d = f"{out}/{n:02d}-{s}"; os.makedirs(d, exist_ok=True); bs = blocks(c)
-        r = dict(slug=s, dir=f"{n:02d}-{s}", n=n, feature=n <= 6, name=q(c["name"]), title=q(f"{c['name']}: {c['idea']}"),
+        r = dict(slug=s, dir=f"{n:02d}-{s}", n=n, feature=n <= 6, name=q(c["name"]), title=q(f"{c['name']} | {TITLE[s]} (Concept)"),
                  preview=q(f"{c['line']} A self-initiated website concept, designed and built by Layer One."), link=f"https://www.layerone.co.in/web-design/{s}", skills=SKILLS, tools=TOOLS, industry=INDUSTRY[s], f=c["f"], ft=c["ft"], html=ht(bs))
         data.append(r)
         head = f"# {r['title']}\n\n- **Preview description:** {r['preview']}\n- **Cover:** 1-cover.jpg\n- **Skills:** {', '.join(SKILLS)}\n- **Tools:** {', '.join(TOOLS)}\n- **Industry:** {r['industry']}\n- **Client field:** leave empty (concept)\n- **Project link:** {r['link']}\n\n---\n\n"

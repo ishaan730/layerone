@@ -1,8 +1,8 @@
-# Chargze: There’s a charger on your way
+# Chargze | EV Charging Website with a Route Planner (Concept)
 
 - **Preview description:** An EV network explained through one route with a gap in it. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Electric vehicles
 - **Client field:** leave empty (concept)

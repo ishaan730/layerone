@@ -1,12 +1,6 @@
 # Profile
 
-**Headline**
-Websites that show what you make
-
-**Bio**
-Layer One designs and builds websites for startups and established businesses. We find the one thing your visitors need to understand, then build a site where they can see it for themselves: move the rain until the policy pays, drag a scent from nine to five, send a job to a house and watch it warm up.
-
-Every project here is a working website. They're concepts we chose, researched and built on our own initiative, and each one says so.
+Keep the current headline and bio: "Web & Product Designer for robotics, biotech & deep tech" is specific and strong. No change needed.
 
 **Featured, in this order**
 1. Lorikeet Therapeutics
@@ -21,8 +15,5 @@ Every project here is a working website. They're concepts we chose, researched a
 
 Neighbours differ in colour, and the sectors alternate, so the first screen reads as range rather than repetition.
 
-**Profile skills**
-Web Design, UI Design, Interaction Design, Front-End Development
-
-**Existing projects**
-Review these before publishing the new set. Keep real client work, and put any you want to lead with above the concepts. Unpublish anything weaker than the set (save as draft; don't delete).
+**Existing projects (26 December 2026)**
+Daymoor, Ovendale, Pulsewick, Cindral, Kashvar, Kestwick: all concepts for invented brands. Keep them, after the featured six, unless the owner decides otherwise.

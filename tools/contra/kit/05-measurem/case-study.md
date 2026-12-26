@@ -1,8 +1,8 @@
-# Measurem: Ask the game anything
+# Measurem | Sports Analytics Website with a Live Pitch (Concept)
 
 - **Preview description:** An analytics platform introduced by the questions a coach really asks. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Sports technology
 - **Client field:** leave empty (concept)

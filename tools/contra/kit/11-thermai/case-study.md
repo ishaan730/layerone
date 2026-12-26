@@ -1,8 +1,8 @@
-# ThermAI: Your model trains. Their bath runs hot.
+# ThermAI | Cloud GPU Website with an Interactive Street (Concept)
 
 - **Preview description:** A GPU cloud in people’s homes, explained on one street. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Cloud and clean energy
 - **Client field:** leave empty (concept)

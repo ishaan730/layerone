@@ -1,8 +1,8 @@
-# Lorikeet Therapeutics: A second door for glucose
+# Lorikeet Therapeutics | Biotech Website with an Interactive Drug Explainer (Concept)
 
 - **Preview description:** An early-stage diabetes drug, explained as something you can watch happen. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Biotechnology
 - **Client field:** leave empty (concept)

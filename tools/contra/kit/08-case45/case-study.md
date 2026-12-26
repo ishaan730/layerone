@@ -1,8 +1,8 @@
-# Case45: Read where a cancer is heading
+# Case45 | Cancer AI Website with a Live Tissue Lens (Concept)
 
 - **Preview description:** A prediction engine that opens on the tissue slide it reads. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Healthcare AI
 - **Client field:** leave empty (concept)

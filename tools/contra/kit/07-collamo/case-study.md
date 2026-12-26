@@ -1,8 +1,8 @@
-# Collamo: From rough idea to posted
+# Collamo | SaaS Website with a Working Review Demo (Concept)
 
 - **Preview description:** A content tool explained through one biscuit brand’s launch. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** SaaS and marketing
 - **Client field:** leave empty (concept)

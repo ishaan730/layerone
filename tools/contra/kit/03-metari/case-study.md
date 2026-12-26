@@ -1,8 +1,8 @@
-# Metari: Know what every board is worth
+# Metari | Industrial AI Website with a Live Board Inspector (Concept)
 
 - **Preview description:** An inspection system for e-waste, shown as the belt it works on. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Recycling and AI
 - **Client field:** leave empty (concept)

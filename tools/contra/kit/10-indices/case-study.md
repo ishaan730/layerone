@@ -1,8 +1,8 @@
-# Indices: The web agent other agents call
+# Indices | AI Developer Tool Website with a Replayable Race (Concept)
 
 - **Preview description:** Speed claims for developers, shown as a race you can replay. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Developer tools and AI
 - **Client field:** leave empty (concept)

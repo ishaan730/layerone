@@ -1,8 +1,8 @@
-# Nichem Industries: Proven before they reach your mill
+# Nichem Industries | Chemicals Website with a Sample Request Builder (Concept)
 
 - **Preview description:** A dye maker’s range, shown on cloth and ready to sample. A self-initiated website concept, designed and built by Layer One.
 - **Cover:** 1-cover.jpg
-- **Skills:** Web Design, UI Design, Interaction Design, Front-End Development
+- **Skills:** Interaction Designer, Product Designer, Web Designer
 - **Tools:** HTML, CSS, JavaScript
 - **Industry:** Chemicals and textiles
 - **Client field:** leave empty (concept)

@@ -13,4 +13,4 @@ For each folder, 15 first and 01 last (new work usually lands on top; check the 
 6. Add the project link. Save as draft.
 7. Preview at desktop and phone width: no `[Add` line left, both videos play, cover not cropped. Then publish.
 
-Last: update the profile from `PROFILE.md`, feature the six, and look at the whole profile signed out.
+Last: feature the six and look at the whole profile signed out. Leave the headline and bio as they are.
