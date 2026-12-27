@@ -103,7 +103,7 @@ def page(c):
 <section class="wc-sec wc-paper" id="overview"><div class="wc-in wc-over">
   <h2 class="wc-lab">Project overview</h2>
   <p class="wc-big" data-in>{c["over"]}</p>
-  <dl><div><dt>Industry</dt><dd>{IND[c["ind"]]}</dd></div><div><dt>Company based in</dt><dd>{c["place"]}</dd></div><div><dt>What we did</dt><dd>Strategy, copy, design, motion and build</dd></div><div><dt>Size</dt><dd>{n_pages}, desktop and phone</dd></div></dl>
+  <dl><div><dt>Industry</dt><dd>{IND[c["ind"]]}</dd></div><div><dt>Project</dt><dd>Concept, fictional brand</dd></div><div><dt>What we did</dt><dd>Strategy, copy, design, motion and build</dd></div><div><dt>Size</dt><dd>{n_pages}, desktop and phone</dd></div></dl>
 </div></section>
 
 <section class="wc-sec wc-paper wc-tight" id="context"><div class="wc-in">
@@ -165,7 +165,7 @@ def page(c):
     <div data-in><h3>How it's built</h3><p>{c.get("built", "By hand, with no template or framework.")} The code for the first page is {code_kb(s)} KB compressed. The main controls work with a keyboard, and motion switches off for people who ask their device for less.</p></div>
     <div data-in><h3>What we'd test next</h3><p>{c["test"]}</p></div>
   </div>
-  <p class="wc-note">This is a concept. We designed and built it on our own initiative, so {nm} isn't a client and there are no traffic or sales figures to report. Company facts come from its public material. Its name, photos and products belong to {nm} or their owners.</p>
+  <p class="wc-note">This is a design concept. {nm} is a fictional brand, and its people, quotes and figures are samples, so there are no traffic or sales results to report. Our client projects, some live and some launching soon, are covered by NDA.</p>
 </div></section>
 
 <a class="wc-next" href="{nxt["slug"]}.html" data-morph data-morph-box style="{theme(nxt)}"><div class="wc-in">
