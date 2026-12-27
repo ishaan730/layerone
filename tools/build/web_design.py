@@ -6,9 +6,7 @@ script (assets/web-design.js), and no entry in the main navigation. Direction: .
 The page is a way into the fifteen case studies (web_cases.py, web_case_pages.py): a shelf of coloured sheets, one per project, six stacked
 chapters, then all fifteen by industry. Fifteen smaller concepts follow, in GROUPS below.
 
-Every site shown is a concept. `kind` decides the label, and the label is always visible:
-  "sample"   the company is invented
-  "concept"  a real company, designed on our own initiative; it is not a client
+Every site shown is a concept for a fictional brand and is labelled "Concept". Never use a real company's name here.
 Images for the smaller concepts: assets/web-design/<slug>/{1,2,3}.webp (1800 x 1125).
 """
 import re
@@ -18,9 +16,9 @@ from web_cases import CASES, CASE, SHELF, FEATURED, INDUSTRIES
 from web_case_pages import bar, foot, files, faces, film, media, theme, STOP, curly
 
 BASE = "assets/web-design"
-LABEL = {"sample": "Sample brand", "concept": "Concept"}
-NOTE = {"sample": "{n} is a brand we invented, with sample text and figures. The website is real and works.",
-        "concept": "We designed this on our own initiative. {n} hasn't commissioned it and isn't a client."}
+LABEL = {"sample": "Concept", "concept": "Concept"}
+NOTE = {"sample": "{n} is a fictional brand, with sample text and figures. The website is real and works.",
+        "concept": "{n} is a fictional brand, with sample text and figures. The website is real and works."}
 MAIL = f"mailto:{EMAIL}?subject=A%20new%20website&body=Our%20company%3A%0AOur%20current%20website%3A%0AWhat%20we%27d%20like%20it%20to%20do%3A%0A"
 
 
@@ -53,18 +51,18 @@ GROUPS = [
     dict(id="chemicals", name="Chemicals and materials",
          line="A chemical buyer arrives with a grade, a CAS number or a shade in mind. We get them to it, then to a sample request.",
          items=[
-             P("kubo", "Kubo", "concept", "Speciality chemicals", "Every product as a molecule you can turn",
+             P("molvane", "Molvane", "concept", "Speciality chemicals", "Every product as a molecule you can turn",
                "Lab teams need the exact grade, the CAS number and the purity before they'll write an email.",
                "Thirteen products, each with its own molecule, its own page and its figures. One slider shows oil and water separating, which explains the oilfield range faster than a paragraph can. Nineteen pages in all.",
-               "#1d3f9e", True, ("Kubo home page: a 3D molecule on blue", "The product range drawn as chemical structures with CAS numbers", "A slider that separates oil from water")),
-             P("arbuda", "Arbuda", "concept", "Dyes", "Thirty-eight dyes, shown on cloth",
+               "#1d3f9e", True, ("Molvane home page: a 3D molecule on blue", "The product range drawn as chemical structures with CAS numbers", "A slider that separates oil from water")),
+             P("huebarn", "Huebarn", "concept", "Dyes", "Thirty-eight dyes, shown on cloth",
                "Dye buyers order by shade and index number.",
                "The first screen is the range itself, dyed onto fabric. Buyers search it, pick shades, and the list fills in their sample request.",
-               "#f0532a", False, ("Arbuda home page: a row of dyed fabrics from yellow to green", "Four families of dye with every shade named", "Food colours and direct dyes, each shown as a swatch")),
-             P("bd-aromatics", "B.D. Aromatics", "concept", "Mint oils", "From the leaf to the crystal",
+               "#f0532a", False, ("Huebarn home page: a row of dyed fabrics from yellow to green", "Four families of dye with every shade named", "Food colours and direct dyes, each shown as a swatch")),
+             P("mintfold", "Mintfold", "concept", "Mint oils", "From the leaf to the crystal",
                "Flavour and pharma buyers want to know where the oil comes from and what form it's in.",
                "Five panels take you from the mint field through the oils to menthol crystals. Every oil and crystal can be asked for by grade.",
-               "#1e7a4a", True, ("B.D. Aromatics home page: mint leaves, oils and menthol crystals side by side", "The range of oils and crystals", "Where the products are used")),
+               "#1e7a4a", True, ("Mintfold home page: mint leaves, oils and menthol crystals side by side", "The range of oils and crystals", "Where the products are used")),
              P("cindral", "Cindral", "sample", "Green chemistry", "Open the valve and follow the gas",
                "Plant owners want proof that nothing goes missing between waste gas and product.",
                "Gas streams through a reactor on the first screen. Below it, a flow chart accounts for every kilogram that goes in.",
@@ -73,22 +71,22 @@ GROUPS = [
     dict(id="fashion", name="Clothing and textiles",
          line="Buyers think in styles, colours and quantities. We let them build the order before they write to you.",
          items=[
-             P("nagesh-knit", "Nagesh Knit", "concept", "Knitwear", "An order sheet you can wear",
+             P("ravelby", "Ravelby", "concept", "Knitwear", "An order sheet you can wear",
                "Retail buyers send long emails back and forth to agree a style, a colour and sizes.",
                "Choose a garment, change its colour and count the pieces. The finished sheet goes with the enquiry, so the first reply can be about price and dates.",
-               "#a23c22", True, ("Nagesh Knit home page: seven garments on a rail", "The ranges for children, women and men", "The order sheet, with a jumper that changes colour")),
-             P("namdev", "Namdev", "concept", "Printed clothing", "Print comes first",
+               "#a23c22", True, ("Ravelby home page: seven garments on a rail", "The ranges for children, women and men", "The order sheet, with a jumper that changes colour")),
+             P("jaalika", "Jaalika", "concept", "Printed clothing", "Print comes first",
                "Buyers choose the print before they choose the dress.",
-               "The rail shows Jaipur prints on finished garments, and any of them can be tried in another colour.",
-               "#ead9c3", False, ("Namdev home page: printed dresses on a rail", "Women's and girls' ranges in printed cloth", "A printed dress that changes colour")),
-             P("red-fort", "Red Fort", "concept", "Safety workwear", "Kit out a crew in two minutes",
+               "The rail shows block prints on finished garments, and any of them can be tried in another colour.",
+               "#ead9c3", False, ("Jaalika home page: printed dresses on a rail", "Women's and girls' ranges in printed cloth", "A printed dress that changes colour")),
+             P("stoutlane", "Stoutlane", "concept", "Safety workwear", "Kit out a crew in two minutes",
                "Safety managers buy to a standard, for a headcount.",
                "Garments are grouped by the hazard they protect against, with the standards near the top. The order sheet lets them pick the garment, the colour and the sizes.",
-               "#d9571f", False, ("Red Fort home page: coveralls and hi-vis jackets on a rail", "Workwear grouped by hazard", "The order sheet, showing an orange coverall")),
-             P("priva", "Priva", "concept", "Home textiles", "The first screen is the cloth",
+               "#d9571f", False, ("Stoutlane home page: coveralls and hi-vis jackets on a rail", "Workwear grouped by hazard", "The order sheet, showing an orange coverall")),
+             P("patchmoor", "Patchmoor", "concept", "Home textiles", "The first screen is the cloth",
                "Importers want to feel the fabric, and a website can't do that.",
                "So the stitched cloth fills the screen, close enough to see the weave. A colour lab turns any design into a throw or a cushion.",
-               "#efb23e", False, ("Priva home page: patchwork cloth filling the screen", "Bed covers and cushions", "The colour lab, showing a fringed throw")),
+               "#efb23e", False, ("Patchmoor home page: patchwork cloth filling the screen", "Bed covers and cushions", "The colour lab, showing a fringed throw")),
          ]),
     dict(id="consumer", name="Consumer, property and play",
          line="People decide in a second whether a brand is for them. These start with something to do.",
@@ -120,9 +118,9 @@ STEPS = [("Talk", "A 30-minute call about what you sell, who buys it and what yo
          ("Launch", "We put it live on your domain, move your old links across and show you how to update it.")]
 FAQ_GROUPS = [
     ("Choosing us", [
-        ("These are concepts. Why should we trust you with a real site?", 'Because you can use them. The companies didn\'t commission us, so we have no sales results to quote. But each case study includes the working site, the problem we saw and the options we turned down. Open <a href="web-design/capquest.html#try">CapQuest</a> and move the sliders, then decide whether you\'d want that thinking on your own site.'),
+        ("These are concepts. Why should we trust you with a real site?", 'Because you can use them. The brands are fictional, so we have no sales results to quote, and our client projects are covered by NDA. But each case study includes the working site, the problem we saw and the options we turned down. Open <a href="web-design/ownrow.html#try">Ownrow</a> and move the sliders, then decide whether you\'d want that thinking on your own site.'),
         ("Why not use a template or an AI website builder?", "If you need a tidy page with your address and services, use one. It'll be cheaper. We're worth paying when your product is hard to explain, when buyers compare you with similar companies, or when your current site makes you look smaller than you are."),
-        ("We're a manufacturer, not a startup. Is this for us?", 'Yes. Buyers often judge a supplier by its website before they ask for a sample. <a href="web-design/nichem.html">Nichem</a> shows how we\'d do it for a dye maker: the range on real-looking cloth, and a sample request that fills in as you browse.'),
+        ("We're a manufacturer, not a startup. Is this for us?", 'Yes. Buyers often judge a supplier by its website before they ask for a sample. <a href="web-design/vatmere.html">Vatmere</a> shows how we\'d do it for a dye maker: the range on real-looking cloth, and a sample request that fills in as you browse.'),
         ("Is this the same Layer One that builds design systems?", "Yes. It's one studio with two separate services. Design systems are for product teams with software to scale. Web design is for companies that need a website."),
     ]),
     ("Price and scope", [
@@ -132,7 +130,7 @@ FAQ_GROUPS = [
     ]),
     ("Working together", [
         ("What do you need from us to begin?", "Your current site if you have one, whatever you send customers now, such as a brochure or a sales deck, and one person who can make decisions. The most useful thing is the list of questions buyers ask you again and again."),
-        ("We don't have good copy or photos. Is that a problem?", 'No. We write the pages and you check the facts. When photos are missing we can draw the product or build it in code, as we did with the circuit boards for <a href="web-design/metari.html">Metari</a>. If real photos would do the job better, we\'ll say so.'),
+        ("We don't have good copy or photos. Is that a problem?", 'No. We write the pages and you check the facts. When photos are missing we can draw the product or build it in code, as we did with the circuit boards for <a href="web-design/scrapsight.html">Scrapsight</a>. If real photos would do the job better, we\'ll say so.'),
         ("What if we don't like the design?", "You'll know early. We design the first screen before anything else, so you react to one idea, not a finished site. If it's wrong, we change direction there, before the other pages exist."),
     ]),
     ("Launch and after", [
@@ -227,7 +225,7 @@ body = f'''<main id="main">
 
 <section class="wd-six" id="work" aria-labelledby="six-t">
   <header class="wd wd-head"><h2 id="six-t">Six problems, and what we built</h2>
-  <p>These are concepts for real companies. We chose them, researched them and built working sites on our own initiative. They aren't clients, and we say so on every one.</p></header>
+  <p>Every project here is a concept or a proposed design, shown under a fictional brand name. Our client projects, some live and some launching soon, are covered by NDA, so we don't show them here.</p></header>
   <ol class="wd-stack">{"".join(chapter(CASE[s]) for s in FEATURED)}</ol>
 </section>
 
@@ -239,7 +237,7 @@ body = f'''<main id="main">
 </section>
 
 <section class="wd-sec wd-more" id="more" aria-labelledby="more-t">
-  <div class="wd-head"><h2 id="more-t">More concepts, briefly</h2><p>Fifteen smaller studies for deep tech, chemicals, clothing and consumer brands. Some of these brands are invented, and each is labelled.</p></div>
+  <div class="wd-head"><h2 id="more-t">More concepts, briefly</h2><p>Fifteen smaller studies for deep tech, chemicals, clothing and consumer brands. These brands are fictional too.</p></div>
   {small}
 </section>
 
